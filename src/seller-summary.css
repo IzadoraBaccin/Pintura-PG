@@ -1,0 +1,229 @@
+/* Tela de ranking: cada vendedor em um único quadro de acompanhamento. */
+.seller-summary-tools {
+  display:grid;
+  gap:12px
+}
+.seller-summary-tools>div:first-child {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border:1px solid #ded3d0;
+  border-radius:7px;
+  padding:7px 9px
+}
+.seller-summary-tools button {
+  border:0;
+  background:transparent;
+  color:#6c4541;
+  font-size:11px
+}
+.seller-summary-tools button.selected {
+  font-weight:800;
+  color:#741012
+}
+.seller-totals {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:7px
+}
+.seller-totals .metric {
+  padding:9px 7px;
+  min-height:0;
+  border-radius:7px
+}
+.seller-totals .metric span {
+  font-size:9px
+}
+.seller-totals .metric strong {
+  font-size:11px
+}
+.seller-totals .metric small {
+  font-size:8px
+}
+.seller-directory>.section-head>span {
+  font-size:10px;
+  color:#80645e
+}
+.seller-cards {
+  display:grid;
+  gap:14px;
+  margin-top:12px
+}
+.seller-detail-card {
+  border:1px solid #ead7d1;
+  border-radius:9px;
+  padding:12px;
+  background:#fff;
+  box-shadow:0 2px 4px #0003
+}
+.seller-detail-card>header {
+  display:flex;
+  align-items:center;
+  gap:9px
+}
+.seller-detail-card>header .avatar {
+  width:35px;
+  height:35px;
+  font-size:10px
+}
+.seller-detail-card>header>div:nth-child(2) {
+  display:grid;
+  gap:2px
+}
+.seller-detail-card>header b {
+  font-size:12px;
+  color:#321918
+}
+.seller-detail-card>header small {
+  font-size:9px;
+  color:#896c66
+}
+.seller-detail-card>header>span {
+  margin-left:auto;
+  width:21px;
+  height:21px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  font-size:14px;
+  font-weight:800
+}
+.seller-detail-card>header .up {
+  background:#b7ffc1;
+  color:#159527
+}
+.seller-detail-card>header .down {
+  background:#ffe0e0;
+  color:#c43535
+}
+.seller-financials {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:7px;
+  margin:12px 0
+}
+.seller-financials>div {
+  display:grid;
+  gap:3px;
+  border-radius:7px;
+  padding:8px 5px;
+  text-align:center
+}
+.seller-financials small {
+  font-size:8px
+}
+.seller-financials b {
+  font-size:9px
+}
+.seller-profit {
+  background:#c8ffd1;
+  color:#148828
+}
+.seller-expenses {
+  background:#ffd7d7;
+  color:#9e1717
+}
+.seller-commission {
+  background:#d9e1ff;
+  color:#2858b5
+}
+.seller-active-works {
+  display:grid;
+  gap:5px
+}
+.seller-active-works>span {
+  font-size:10px;
+  font-weight:800;
+  color:#6a2422
+}
+.seller-active-works button {
+  display:grid;
+  gap:2px;
+  text-align:left;
+  border:1px solid #c9bfba;
+  border-radius:7px;
+  background:#fff;
+  padding:7px 9px;
+  box-shadow:0 1px 2px #0002
+}
+.seller-active-works button>small {
+  font-size:8px;
+  color:#866d68
+}
+.seller-active-works button>div {
+  display:flex;
+  justify-content:space-between;
+  gap:8px
+}
+.seller-active-works button b {
+  font-size:10px;
+  color:#221817
+}
+.seller-active-works button strong {
+  font-size:9px;
+  color:#321918
+}
+.seller-active-works button em {
+  font-size:8px;
+  color:#745d58;
+  font-style:normal
+}
+.seller-chart {
+  display:flex;
+  align-items:center;
+  gap:14px;
+  margin-top:12px;
+  padding:10px;
+  border:1px solid #c9bfba;
+  border-radius:7px
+}
+.chart-ring {
+  width:70px;
+  height:70px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  position:relative;
+  flex:0 0 auto
+}
+.chart-ring::after {
+  content:'';
+  position:absolute;
+  inset:15px;
+  background:#fff;
+  border-radius:50%
+}
+.chart-ring span {
+  position:relative;
+  z-index:1;
+  font-size:10px;
+  font-weight:800
+}
+.seller-chart>div:last-child {
+  display:grid;
+  gap:4px
+}
+.seller-chart b {
+  font-size:10px;
+  color:#4d2523
+}
+.seller-chart small {
+  font-size:8px;
+  color:#57413d
+}
+.seller-chart small i {
+  display:inline-block;
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  margin-right:4px
+}
+.chart-done {
+  background:#16b52a
+}
+.chart-active {
+  background:#f5a11d
+}
+.chart-cancelled {
+  background:#7422c5
+}

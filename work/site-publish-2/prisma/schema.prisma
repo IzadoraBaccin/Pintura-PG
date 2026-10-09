@@ -1,0 +1,136 @@
+// Contrato inicial do banco PostgreSQL. A implementação do backend usará este
+// esquema com Prisma, nunca dados de negócio armazenados no navegador.
+generator client { provider = "prisma-client-js" }
+datasource db { provider = "postgresql"; url = env("DATABASE_URL") }
+
+enum Role { ADMINISTRADOR VENDEDOR GERENTE FINANCEIRO SUPERVISOR PINTOR }
+enum OpportunityStage { PROSPECCAO PRIMEIRO_CONTATO VISITA_AGENDADA VISITA_REALIZADA ORCAMENTO NEGOCIACAO AGUARDANDO_APROVACAO FECHADO PERDIDO }
+enum SaleType { MATERIAL MAO_DE_OBRA MATERIAL_E_MAO_DE_OBRA OUTRO }
+enum PaymentStatus { A_VENCER PAGO PARCIAL VENCIDO }
+enum ProjectStatus { AGUARDANDO_APROVACAO APROVADA AGUARDANDO_PAGAMENTO ENTRADA_RECEBIDA AGUARDANDO_MATERIAL MATERIAL_ENTREGUE AGENDADA EM_ANDAMENTO PAUSADA AGUARDANDO_CLIENTE FINALIZADA PAGAMENTO_PENDENTE QUITADA CANCELADA }
+enum ExpenseCategory { MATERIAL MAO_DE_OBRA FRETE COMBUSTIVEL ALIMENTACAO HOSPEDAGEM EQUIPAMENTOS TERCEIROS RETRABALHO OUTROS }
+
+model User {
+  id String @id @default(cuid())
+  name String
+  email String @unique
+  role Role
+  seller Seller?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  deletedAt DateTime?
+}
+model Seller {
+  id String @id @default(cuid())
+  userId String @unique
+  user User @relation(fields:[userId],references:[id])
+  target Decimal @db.Decimal(14,2)
+  commissionRule Json
+  customers Customer[]
+  opportunities Opportunity[]
+  sales Sale[]
+  projects Project[]
+}
+model Customer {
+  id String @id @default(cuid())
+  name String
+  document String?
+  phone String?
+  email String?
+  city String?
+  state String?
+  source String?
+  sellerId String?
+  seller Seller? @relation(fields:[sellerId],references:[id])
+  opportunities Opportunity[]
+  sales Sale[]
+  projects Project[]
+  createdAt DateTime @default(now())
+  deletedAt DateTime?
+}
+model Opportunity {
+  id String @id @default(cuid())
+  customerId String
+  sellerId String
+  customer Customer @relation(fields:[customerId],references:[id])
+  seller Seller @relation(fields:[sellerId],references:[id])
+  stage OpportunityStage
+  estimatedValue Decimal @db.Decimal(14,2)
+  probability Int
+  nextActionAt DateTime?
+  nextAction String?
+  lostReason String?
+  sales Sale[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  deletedAt DateTime?
+}
+model Sale {
+  id String @id @default(cuid())
+  customerId String
+  sellerId String
+  opportunityId String?
+  type SaleType
+  materialValue Decimal @db.Decimal(14,2) @default(0)
+  laborValue Decimal @db.Decimal(14,2) @default(0)
+  otherValue Decimal @db.Decimal(14,2) @default(0)
+  customer Customer @relation(fields:[customerId],references:[id])
+  seller Seller @relation(fields:[sellerId],references:[id])
+  opportunity Opportunity? @relation(fields:[opportunityId],references:[id])
+  project Project?
+  payments Payment[]
+  commissions Commission[]
+  createdAt DateTime @default(now())
+  deletedAt DateTime?
+}
+model Project {
+  id String @id @default(cuid())
+  name String
+  customerId String
+  sellerId String
+  saleId String @unique
+  status ProjectStatus
+  progress Int @default(0)
+  forecastEnd DateTime?
+  customer Customer @relation(fields:[customerId],references:[id])
+  seller Seller @relation(fields:[sellerId],references:[id])
+  sale Sale @relation(fields:[saleId],references:[id])
+  updates ProjectUpdate[]
+  expenses Expense[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  deletedAt DateTime?
+}
+model ProjectUpdate {
+  id String @id @default(cuid())
+  projectId String
+  project Project @relation(fields:[projectId],references:[id])
+  progress Int?
+  note String?
+  createdAt DateTime @default(now())
+}
+model Payment {
+  id String @id @default(cuid())
+  saleId String
+  sale Sale @relation(fields:[saleId],references:[id])
+  value Decimal @db.Decimal(14,2)
+  dueDate DateTime
+  paidAt DateTime?
+  status PaymentStatus
+}
+model Expense {
+  id String @id @default(cuid())
+  projectId String?
+  project Project? @relation(fields:[projectId],references:[id])
+  category ExpenseCategory
+  value Decimal @db.Decimal(14,2)
+  happenedAt DateTime
+}
+model Commission {
+  id String @id @default(cuid())
+  saleId String
+  sale Sale @relation(fields:[saleId],references:[id])
+  expectedValue Decimal @db.Decimal(14,2)
+  releasedValue Decimal @db.Decimal(14,2) @default(0)
+  paidValue Decimal @db.Decimal(14,2) @default(0)
+}
