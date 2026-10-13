@@ -227,3 +227,95 @@
 .chart-cancelled {
   background:#7422c5
 }
+
+/* Meta mensal na Home do vendedor. */
+.role-seller main:has(.attention) > .dashboard-grid:has(> .monthly-goal) {
+  grid-template-columns:minmax(0,1fr);
+  order:0;
+}
+.monthly-goal {
+  background:#fff;
+  border-radius:11px;
+  padding:24px 19px 35px;
+  box-shadow:0 3px 3px #0004;
+  color:#111;
+}
+.monthly-goal>header {
+  display:flex;
+  align-items:center;
+  gap:3px;
+  margin-bottom:7px;
+}
+.monthly-goal>header>svg {
+  width:32px;
+  height:38px;
+  color:#f56500;
+  stroke-width:1.5;
+}
+.monthly-goal h2 {
+  margin:0;
+  color:#954800;
+  font-size:21px;
+  line-height:1.1;
+}
+.monthly-goal>header span {
+  font-size:14px;
+}
+.monthly-goal-body {
+  display:grid;
+  grid-template-columns:151px minmax(0,1fr);
+  align-items:center;
+  gap:36px;
+}
+.monthly-goal-ring {
+  width:151px;
+  height:151px;
+  border-radius:50%;
+  position:relative;
+}
+.monthly-goal-ring::before {
+  content:'';
+  position:absolute;
+  inset:37.5px;
+  background:#fff;
+  border-radius:50%;
+}
+.monthly-goal-ring span {
+  position:absolute;
+  color:#fff;
+  font-size:12px;
+  font-weight:700;
+}
+.monthly-goal-remaining { left:7px; top:47px; }
+.monthly-goal-achieved { right:4px; top:70px; }
+.monthly-goal-details { max-width:260px; font-size:14px; }
+.monthly-goal-details>div+div { margin-top:9px; }
+.monthly-goal-bar {
+  height:10px;
+  background:#d8d8d8;
+  border-radius:20px;
+  overflow:hidden;
+  margin-top:5px;
+}
+.monthly-goal-bar i { display:block; height:100%; background:#df7000; border-radius:20px; }
+.monthly-goal-details p { margin:25px 0 0; font-size:16px; line-height:1.25; }
+.monthly-goal-details strong { display:block; font-size:22px; color:#080808; }
+@media(max-width:420px) {
+  .monthly-goal { padding:20px 14px 26px; }
+  .monthly-goal-body { grid-template-columns:130px minmax(0,1fr); gap:16px; }
+  .monthly-goal-ring { width:130px; height:130px; }
+  .monthly-goal-ring::before { inset:32.5px; }
+  .monthly-goal-remaining { left:5px; top:40px; }
+  .monthly-goal-achieved { right:3px; top:61px; }
+  .monthly-goal-details { font-size:12px; }
+  .monthly-goal-details p { font-size:14px; }
+  .monthly-goal-details strong { font-size:18px; }
+}
+
+.empty-state {
+  margin:12px 0;
+  padding:12px;
+  color:#76635d;
+  font-size:13px;
+  line-height:1.5;
+}

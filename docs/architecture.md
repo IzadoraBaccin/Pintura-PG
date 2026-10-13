@@ -6,13 +6,13 @@ O fluxo comercial é imutável: **Cliente → Oportunidade → Venda → Obra (o
 
 ## Aplicação atual
 
-- React + TypeScript: interface responsiva e demonstrativa.
-- Dados de demonstração: usados exclusivamente para navegar e validar a experiência.
-- Serviços: devem ser a única porta de acesso aos dados quando a API for conectada.
+- React + TypeScript: interface responsiva com estados vazios.
+- Dados de exemplo removidos. Indicadores exibem “—” enquanto não há dados conectados; listas exibem estados vazios.
+- Serviços: devem ser a única porta de acesso aos dados quando a API for conectada. A gravação local de obras foi removida e nenhum formulário informa sucesso sem persistência real.
 
 ## Backend de produção
 
-- PostgreSQL + Prisma, conforme `prisma/schema.prisma`.
+- MySQL escolhido para a integração. Prisma, conforme `prisma/schema.prisma`.
 - Auth.js ou provedor equivalente para identidade.
 - RBAC no servidor: administrador tem escopo global; vendedor só consulta e altera registros vinculados ao próprio `sellerId`.
 - Soft delete para dados comerciais e financeiros.
