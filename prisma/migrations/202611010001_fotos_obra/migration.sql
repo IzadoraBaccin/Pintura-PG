@@ -1,0 +1,1 @@
+ALTER TABLE `Obra` ADD COLUMN `fotos` JSON NULL;

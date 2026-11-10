@@ -1,0 +1,289 @@
+/* Estilos exclusivos da tela comissoes. Seletores limitados por data-screen. */
+
+:where([data-screen="comissoes"]) .page-head {
+  display:flex;
+  align-items:end;
+  justify-content:space-between;
+  margin-bottom:27px
+}
+:where([data-screen="comissoes"]) .page-head>div>span,
+:where([data-screen="comissoes"]) .section-label {
+  font-size:11px;
+  letter-spacing:.1em;
+  font-weight:800;
+  color:#7b8b80
+}
+:where([data-screen="comissoes"]) .page-head h1 {
+  font:800 30px Manrope;
+  margin:4px 0 0;
+  color:#183526;
+  letter-spacing:-.04em
+}
+:where([data-screen="comissoes"]) .page-head button,
+:where([data-screen="comissoes"]) .section-head button {
+  border:1px solid #dbe4dc;
+  background:#fff;
+  border-radius:7px;
+  color:#405a4a;
+  font-size:13px;
+  padding:9px 12px;
+  display:flex;
+  align-items:center;
+  gap:5px
+}
+:where([data-screen="comissoes"]) .primary {
+  border:0!important;
+  background:#e86523!important;
+  color:#fff!important;
+  border-radius:8px!important;
+  padding:10px 14px!important;
+  font-size:13px!important;
+  font-weight:700!important;
+  box-shadow:0 4px 10px #d4552025
+}
+:where([data-screen="comissoes"]) .primary svg {
+  width:17px
+}
+:where([data-screen="comissoes"]) .section-head h2,
+:where([data-screen="comissoes"]) .panel h2 {
+  font:700 18px Manrope;
+  color:#213a2c;
+  margin:4px 0 0;
+  letter-spacing:-.02em
+}
+:where([data-screen="comissoes"]) .section-head {
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  margin-bottom:15px
+}
+:where([data-screen="comissoes"]) .section-head button {
+  border:0;
+  background:transparent;
+  color:#d65d20;
+  padding:0
+}
+:where([data-screen="comissoes"]) .section-head button svg {
+  width:15px
+}
+:where([data-screen="comissoes"]) .metric-grid {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:14px;
+  margin-bottom:26px
+}
+:where([data-screen="comissoes"]) .metric {
+  background:white;
+  border:1px solid #e3e9e3;
+  border-radius:10px;
+  padding:17px;
+  min-height:116px;
+  display:grid;
+  align-content:start;
+  gap:7px
+}
+:where([data-screen="comissoes"]) .metric span {
+  font-size:12px;
+  color:#718278
+}
+:where([data-screen="comissoes"]) .metric strong {
+  font:700 21px Manrope;
+  color:#213a2c;
+  letter-spacing:-.04em
+}
+:where([data-screen="comissoes"]) .metric small {
+  font-size:11px;
+  color:#668474
+}
+:where([data-screen="comissoes"]) .metric.positive {
+  border-bottom:3px solid #52a070
+}
+:where([data-screen="comissoes"]) .metric.negative {
+  border-bottom:3px solid #dd6357
+}
+:where([data-screen="comissoes"]) .panel {
+  background:#fff;
+  border:1px solid #e3e9e3;
+  border-radius:11px;
+  padding:20px
+}
+:where([data-screen="comissoes"]) .table-panel {
+  overflow:auto
+}
+:where([data-screen="comissoes"]) table {
+  width:100%;
+  border-collapse:collapse;
+  min-width:650px
+}
+:where([data-screen="comissoes"]) th {
+  text-align:left;
+  color:#7c8d82;
+  font-weight:600;
+  font-size:11px;
+  padding:10px;
+  border-bottom:1px solid #e8eee8
+}
+:where([data-screen="comissoes"]) td {
+  font-size:12px;
+  color:#3e5748;
+  padding:13px 10px;
+  border-bottom:1px solid #eef2ee
+}
+:where([data-screen="comissoes"]) td b {
+  display:block;
+  color:#264332
+}
+:where([data-screen="comissoes"]) td small {
+  font-size:11px;
+  color:#819087;
+  display:block;
+  margin-top:3px
+}
+@media(max-width:900px) {
+  :where([data-screen="comissoes"]) .metric-grid {
+    grid-template-columns:1fr 1fr
+  }
+}
+@media(max-width:560px) {
+  :where([data-screen="comissoes"]) .page-head h1 {
+    font-size:25px
+  }
+  :where([data-screen="comissoes"]) .metric-grid {
+    grid-template-columns:1fr
+  }
+  :where([data-screen="comissoes"]) .page-head {
+    align-items:start;
+    gap:10px
+  }
+  :where([data-screen="comissoes"]) .page-head .primary {
+    padding:9px 10px!important;
+    font-size:11px!important
+  }
+}
+:where([data-screen="comissoes"]) .page-head {
+  margin:-4px -12px 16px;
+  padding:12px 17px;
+  background:#fff;
+  align-items:center;
+  border-bottom:1px solid var(--line)
+}
+:where([data-screen="comissoes"]) .page-head>div>span {
+  display:none
+}
+:where([data-screen="comissoes"]) .page-head h1 {
+  font:700 16px Manrope;
+  color:var(--ink);
+  letter-spacing:0
+}
+:where([data-screen="comissoes"]) .page-head .period {
+  font-size:10px;
+  padding:6px 7px
+}
+:where([data-screen="comissoes"]) .page-head .primary {
+  font-size:0!important;
+  width:32px;
+  height:32px;
+  padding:0!important;
+  border-radius:50%!important;
+  box-shadow:0 1px 4px #0004!important
+}
+:where([data-screen="comissoes"]) .page-head .primary svg {
+  width:18px
+}
+:where([data-screen="comissoes"]) .section-label {
+  font-size:9px;
+  color:#967b76;
+  letter-spacing:.06em
+}
+:where([data-screen="comissoes"]) .section-head h2,
+:where([data-screen="comissoes"]) .panel h2 {
+  font-size:15px;
+  color:var(--ink);
+  margin-top:2px
+}
+:where([data-screen="comissoes"]) .section-head {
+  margin:3px 2px 9px
+}
+:where([data-screen="comissoes"]) .section-head button {
+  font-size:10px;
+  color:var(--brand)
+}
+:where([data-screen="comissoes"]) .metric-grid {
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+  margin-bottom:13px
+}
+:where([data-screen="comissoes"]) .metric {
+  min-height:75px;
+  padding:10px;
+  border:0;
+  border-radius:5px;
+  box-shadow:0 2px 3px #0003;
+  gap:3px
+}
+:where([data-screen="comissoes"]) .metric span {
+  font-size:9px;
+  color:#7d6360
+}
+:where([data-screen="comissoes"]) .metric strong {
+  font-size:14px;
+  color:var(--ink)
+}
+:where([data-screen="comissoes"]) .metric small {
+  font-size:8px
+}
+:where([data-screen="comissoes"]) .panel {
+  border:0;
+  border-radius:5px;
+  padding:13px;
+  box-shadow:0 2px 3px #0003
+}
+:where([data-screen="comissoes"]) .table-panel {
+  padding:10px
+}
+:where([data-screen="comissoes"]) th {
+  font-size:8px;
+  padding:7px
+}
+:where([data-screen="comissoes"]) td {
+  font-size:9px;
+  padding:9px 7px
+}
+:where([data-screen="comissoes"]) td small {
+  font-size:8px
+}
+:where([data-screen="comissoes"]) .metric-grid {
+  background:#fff;
+  border-radius:6px;
+  padding:11px;
+  box-shadow:0 2px 3px #0003;
+  margin-bottom:14px
+}
+:where([data-screen="comissoes"]) .metric-grid .metric {
+  box-shadow:none;
+  border:1px solid #eadfdb
+}
+:where([data-screen="comissoes"]) .metric-grid .metric.positive {
+  border-bottom:3px solid #52a070
+}
+:where([data-screen="comissoes"]) .metric-grid .metric.negative {
+  border-bottom:3px solid #dd6357
+}
+:where([data-screen="comissoes"]) .table-panel {
+  border:1px solid #e7dbd7
+}
+main:where([data-screen="comissoes"])>section,
+main:where([data-screen="comissoes"])>.metric-grid {
+  margin-bottom:var(--frame-gap)!important
+}
+:where([data-screen="comissoes"]) .metric-grid {
+  gap:12px
+}
+:where([data-screen="comissoes"]) .page-head {
+  margin-bottom:var(--frame-gap)
+}
+:where([data-screen="comissoes"]) .section-head h2,
+:where([data-screen="comissoes"]) .panel h2 {
+  font-size:16px!important;
+  line-height:1.2
+}

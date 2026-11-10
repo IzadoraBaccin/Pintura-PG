@@ -1,0 +1,227 @@
+/* Estilos exclusivos da tela crm. Seletores limitados por data-screen. */
+
+:where([data-screen="crm"]) .page-head {
+  display:flex;
+  align-items:end;
+  justify-content:space-between;
+  margin-bottom:27px
+}
+:where([data-screen="crm"]) .page-head>div>span {
+  font-size:11px;
+  letter-spacing:.1em;
+  font-weight:800;
+  color:#7b8b80
+}
+:where([data-screen="crm"]) .page-head h1 {
+  font:800 30px Manrope;
+  margin:4px 0 0;
+  color:#183526;
+  letter-spacing:-.04em
+}
+:where([data-screen="crm"]) .page-head button {
+  border:1px solid #dbe4dc;
+  background:#fff;
+  border-radius:7px;
+  color:#405a4a;
+  font-size:13px;
+  padding:9px 12px;
+  display:flex;
+  align-items:center;
+  gap:5px
+}
+:where([data-screen="crm"]) .primary {
+  border:0!important;
+  background:#e86523!important;
+  color:#fff!important;
+  border-radius:8px!important;
+  padding:10px 14px!important;
+  font-size:13px!important;
+  font-weight:700!important;
+  box-shadow:0 4px 10px #d4552025
+}
+:where([data-screen="crm"]) .primary svg {
+  width:17px
+}
+:where([data-screen="crm"]) .pipeline-summary {
+  display:flex;
+  gap:10px;
+  margin:-8px 0 18px
+}
+:where([data-screen="crm"]) .pipeline-summary span {
+  background:#eaf2ec;
+  color:#54705e;
+  border-radius:6px;
+  padding:8px 10px;
+  font-size:12px
+}
+:where([data-screen="crm"]) .pipeline-summary b {
+  color:#1f4b35;
+  margin-left:5px
+}
+:where([data-screen="crm"]) .kanban {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(220px,1fr));
+  gap:14px;
+  overflow:auto;
+  padding-bottom:7px
+}
+:where([data-screen="crm"]) .kanban-col {
+  background:#edf2ee;
+  border:1px solid #dfe8e1;
+  border-radius:10px;
+  padding:12px;
+  min-height:430px
+}
+:where([data-screen="crm"]) .kanban-col>div {
+  display:flex;
+  justify-content:space-between;
+  font-size:12px
+}
+:where([data-screen="crm"]) .kanban-col>div span {
+  font-size:10px;
+  background:#dae7dc;
+  padding:3px 5px;
+  border-radius:4px;
+  color:#46735a
+}
+:where([data-screen="crm"]) .kanban-col>small {
+  font-size:11px;
+  color:#819087;
+  display:block;
+  margin:5px 0 12px
+}
+:where([data-screen="crm"]) .opportunity {
+  background:white;
+  border:1px solid #e3e9e3;
+  border-radius:8px;
+  padding:12px;
+  margin-bottom:9px;
+  display:grid;
+  gap:7px
+}
+:where([data-screen="crm"]) .opportunity b {
+  font-size:13px
+}
+:where([data-screen="crm"]) .opportunity strong {
+  font:700 15px Manrope;
+  color:#1e563b
+}
+:where([data-screen="crm"]) .opportunity small {
+  font-size:10px;
+  color:#7d8d83
+}
+:where([data-screen="crm"]) .opportunity button {
+  border:0;
+  background:#f3f7f3;
+  color:#397b61;
+  border-radius:5px;
+  padding:6px;
+  font-size:10px;
+  text-align:left;
+  display:flex;
+  justify-content:space-between
+}
+:where([data-screen="crm"]) .opportunity button:disabled {
+  color:#7f9084
+}
+:where([data-screen="crm"]) .opportunity svg {
+  width:13px
+}
+@media(max-width:560px) {
+  :where([data-screen="crm"]) .page-head h1 {
+    font-size:25px
+  }
+  :where([data-screen="crm"]) .page-head {
+    align-items:start;
+    gap:10px
+  }
+  :where([data-screen="crm"]) .page-head .primary {
+    padding:9px 10px!important;
+    font-size:11px!important
+  }
+  :where([data-screen="crm"]) .pipeline-summary {
+    overflow:auto
+  }
+  :where([data-screen="crm"]) .pipeline-summary span {
+    white-space:nowrap
+  }
+  :where([data-screen="crm"]) .kanban {
+    grid-template-columns:repeat(4,260px)
+  }
+}
+:where([data-screen="crm"]) .page-head {
+  margin:-4px -12px 16px;
+  padding:12px 17px;
+  background:#fff;
+  align-items:center;
+  border-bottom:1px solid var(--line)
+}
+:where([data-screen="crm"]) .page-head>div>span {
+  display:none
+}
+:where([data-screen="crm"]) .page-head h1 {
+  font:700 16px Manrope;
+  color:var(--ink);
+  letter-spacing:0
+}
+:where([data-screen="crm"]) .page-head .period {
+  font-size:10px;
+  padding:6px 7px
+}
+:where([data-screen="crm"]) .page-head .primary {
+  font-size:0!important;
+  width:32px;
+  height:32px;
+  padding:0!important;
+  border-radius:50%!important;
+  box-shadow:0 1px 4px #0004!important
+}
+:where([data-screen="crm"]) .page-head .primary svg {
+  width:18px
+}
+:where([data-screen="crm"]) .pipeline-summary {
+  margin:-6px 0 10px
+}
+:where([data-screen="crm"]) .pipeline-summary span {
+  font-size:9px;
+  background:#fff;
+  border:1px solid var(--line);
+  color:var(--ink)
+}
+:where([data-screen="crm"]) .kanban {
+  grid-template-columns:repeat(4,218px);
+  gap:9px
+}
+:where([data-screen="crm"]) .kanban-col {
+  min-height:350px;
+  border-radius:5px;
+  padding:9px
+}
+:where([data-screen="crm"]) .kanban-col>div {
+  font-size:10px
+}
+:where([data-screen="crm"]) .opportunity {
+  padding:9px;
+  gap:5px;
+  border-radius:5px
+}
+:where([data-screen="crm"]) .opportunity b {
+  font-size:11px;
+  color:var(--ink)
+}
+:where([data-screen="crm"]) .opportunity strong {
+  font-size:12px;
+  color:var(--brand)
+}
+:where([data-screen="crm"]) .opportunity small,
+:where([data-screen="crm"]) .opportunity button {
+  font-size:8px
+}
+main:where([data-screen="crm"])>section,
+main:where([data-screen="crm"])>.kanban,
+main:where([data-screen="crm"])>.pipeline-summary {
+  margin-bottom:var(--frame-gap)!important
+}
+:where([data-screen="crm"]) .page-head {
+  margin-bottom:var(--frame-gap)
+}

@@ -1,0 +1,6 @@
+import { ChevronRight, Plus, Search } from 'lucide-react';
+import Head from './components/Head';
+export default function Customers({ notify }: {
+    notify: (t: string) => void;
+}) { return <><Head eyebrow="Relacionamento" title="Clientes" action={<button className="primary" onClick={() => notify('Cadastro de clientes ainda não disponível. Cadastre o cliente junto ? obra.')}><Plus />Novo cliente</button>}/><section className="panel table-panel"><div className="filters"><div className="search"><Search /><input placeholder="Buscar por nome, telefone ou cidade"/></div><button>Todos os vendedores ▾</button></div><table><thead><tr><th>Cliente</th><th>Cidade</th><th>Responsável</th><th>Última oportunidade</th><th /></tr></thead><tbody>{!clients.length && <tr><td colSpan={5}>Nenhum cliente nesta lista. Os clientes das obras ficam no cadastro de cada obra.</td></tr>}{clients.map(c => <tr key={c[0]}><td><b>{c[0]}</b><small>{c[1]}</small></td><td>{c[2]}</td><td>{c[3]}</td><td><span className="tag">{c[4]}</span></td><td><button className="row-action" onClick={() => notify(`Abrindo perfil de ${c[0]}`)}><ChevronRight /></button></td></tr>)}</tbody></table></section></>; }
+const clients: string[][] = [];

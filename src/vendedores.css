@@ -1,0 +1,428 @@
+/* Estilos exclusivos da tela vendedores. Seletores limitados por data-screen. */
+
+:where([data-screen="vendedores"]) .page-head {
+  display:flex;
+  align-items:end;
+  justify-content:space-between;
+  margin-bottom:27px
+}
+:where([data-screen="vendedores"]) .page-head>div>span,
+:where([data-screen="vendedores"]) .section-label {
+  font-size:11px;
+  letter-spacing:.1em;
+  font-weight:800;
+  color:#7b8b80
+}
+:where([data-screen="vendedores"]) .page-head h1 {
+  font:800 30px Manrope;
+  margin:4px 0 0;
+  color:#183526;
+  letter-spacing:-.04em
+}
+:where([data-screen="vendedores"]) .page-head button,
+:where([data-screen="vendedores"]) .section-head button {
+  border:1px solid #dbe4dc;
+  background:#fff;
+  border-radius:7px;
+  color:#405a4a;
+  font-size:13px;
+  padding:9px 12px;
+  display:flex;
+  align-items:center;
+  gap:5px
+}
+:where([data-screen="vendedores"]) .primary {
+  border:0!important;
+  background:#e86523!important;
+  color:#fff!important;
+  border-radius:8px!important;
+  padding:10px 14px!important;
+  font-size:13px!important;
+  font-weight:700!important;
+  box-shadow:0 4px 10px #d4552025
+}
+:where([data-screen="vendedores"]) .primary svg {
+  width:17px
+}
+:where([data-screen="vendedores"]) .section-head h2,
+:where([data-screen="vendedores"]) .panel h2 {
+  font:700 18px Manrope;
+  color:#213a2c;
+  margin:4px 0 0;
+  letter-spacing:-.02em
+}
+:where([data-screen="vendedores"]) .section-head {
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  margin-bottom:15px
+}
+:where([data-screen="vendedores"]) .section-head button {
+  border:0;
+  background:transparent;
+  color:#d65d20;
+  padding:0
+}
+:where([data-screen="vendedores"]) .section-head button svg {
+  width:15px
+}
+:where([data-screen="vendedores"]) .metric {
+  background:white;
+  border:1px solid #e3e9e3;
+  border-radius:10px;
+  padding:17px;
+  min-height:116px;
+  display:grid;
+  align-content:start;
+  gap:7px
+}
+:where([data-screen="vendedores"]) .metric span {
+  font-size:12px;
+  color:#718278
+}
+:where([data-screen="vendedores"]) .metric strong {
+  font:700 21px Manrope;
+  color:#213a2c;
+  letter-spacing:-.04em
+}
+:where([data-screen="vendedores"]) .metric small {
+  font-size:11px;
+  color:#668474
+}
+:where([data-screen="vendedores"]) .metric.positive {
+  border-bottom:3px solid #52a070
+}
+:where([data-screen="vendedores"]) .metric.negative {
+  border-bottom:3px solid #dd6357
+}
+:where([data-screen="vendedores"]) .panel {
+  background:#fff;
+  border:1px solid #e3e9e3;
+  border-radius:11px;
+  padding:20px
+}
+@media(max-width:560px) {
+  :where([data-screen="vendedores"]) .page-head h1 {
+    font-size:25px
+  }
+  :where([data-screen="vendedores"]) .page-head {
+    align-items:start;
+    gap:10px
+  }
+  :where([data-screen="vendedores"]) .page-head .primary {
+    padding:9px 10px!important;
+    font-size:11px!important
+  }
+}
+:where([data-screen="vendedores"]) .page-head {
+  margin:-4px -12px 16px;
+  padding:12px 17px;
+  background:#fff;
+  align-items:center;
+  border-bottom:1px solid var(--line)
+}
+:where([data-screen="vendedores"]) .page-head>div>span {
+  display:none
+}
+:where([data-screen="vendedores"]) .page-head h1 {
+  font:700 16px Manrope;
+  color:var(--ink);
+  letter-spacing:0
+}
+:where([data-screen="vendedores"]) .page-head .period {
+  font-size:10px;
+  padding:6px 7px
+}
+:where([data-screen="vendedores"]) .page-head .primary {
+  font-size:0!important;
+  width:32px;
+  height:32px;
+  padding:0!important;
+  border-radius:50%!important;
+  box-shadow:0 1px 4px #0004!important
+}
+:where([data-screen="vendedores"]) .page-head .primary svg {
+  width:18px
+}
+:where([data-screen="vendedores"]) .section-label {
+  font-size:9px;
+  color:#967b76;
+  letter-spacing:.06em
+}
+:where([data-screen="vendedores"]) .section-head h2,
+:where([data-screen="vendedores"]) .panel h2 {
+  font-size:15px;
+  color:var(--ink);
+  margin-top:2px
+}
+:where([data-screen="vendedores"]) .section-head {
+  margin:3px 2px 9px
+}
+:where([data-screen="vendedores"]) .section-head button {
+  font-size:10px;
+  color:var(--brand)
+}
+:where([data-screen="vendedores"]) .metric {
+  min-height:75px;
+  padding:10px;
+  border:0;
+  border-radius:5px;
+  box-shadow:0 2px 3px #0003;
+  gap:3px
+}
+:where([data-screen="vendedores"]) .metric span {
+  font-size:9px;
+  color:#7d6360
+}
+:where([data-screen="vendedores"]) .metric strong {
+  font-size:14px;
+  color:var(--ink)
+}
+:where([data-screen="vendedores"]) .metric small {
+  font-size:8px
+}
+:where([data-screen="vendedores"]) .panel {
+  border:0;
+  border-radius:5px;
+  padding:13px;
+  box-shadow:0 2px 3px #0003
+}
+main:where([data-screen="vendedores"])>section {
+  margin-bottom:var(--frame-gap)!important
+}
+:where([data-screen="vendedores"]) .page-head {
+  margin-bottom:var(--frame-gap)
+}
+:where([data-screen="vendedores"]) .section-head h2,
+:where([data-screen="vendedores"]) .panel h2 {
+  font-size:16px!important;
+  line-height:1.2
+}
+:where([data-screen="vendedores"]) .seller-summary-tools {
+  display:grid;
+  gap:12px
+}
+:where([data-screen="vendedores"]) .seller-summary-tools>div:first-child {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border:1px solid #ded3d0;
+  border-radius:7px;
+  padding:7px 9px
+}
+:where([data-screen="vendedores"]) .seller-summary-tools button {
+  border:0;
+  background:transparent;
+  color:#6c4541;
+  font-size:11px
+}
+:where([data-screen="vendedores"]) .seller-summary-tools button.selected {
+  font-weight:800;
+  color:#741012
+}
+:where([data-screen="vendedores"]) .seller-totals {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:7px
+}
+:where([data-screen="vendedores"]) .seller-totals .metric {
+  padding:9px 7px;
+  min-height:0;
+  border-radius:7px
+}
+:where([data-screen="vendedores"]) .seller-totals .metric span {
+  font-size:9px
+}
+:where([data-screen="vendedores"]) .seller-totals .metric strong {
+  font-size:11px
+}
+:where([data-screen="vendedores"]) .seller-totals .metric small {
+  font-size:8px
+}
+:where([data-screen="vendedores"]) .seller-directory>.section-head>span {
+  font-size:10px;
+  color:#80645e
+}
+:where([data-screen="vendedores"]) .seller-cards {
+  display:grid;
+  gap:14px;
+  margin-top:12px
+}
+:where([data-screen="vendedores"]) .seller-detail-card {
+  border:1px solid #ead7d1;
+  border-radius:9px;
+  padding:12px;
+  background:#fff;
+  box-shadow:0 2px 4px #0003
+}
+:where([data-screen="vendedores"]) .seller-detail-card>header {
+  display:flex;
+  align-items:center;
+  gap:9px
+}
+:where([data-screen="vendedores"]) .seller-detail-card>header .avatar {
+  width:35px;
+  height:35px;
+  font-size:10px
+}
+:where([data-screen="vendedores"]) .seller-detail-card>header>div:nth-child(2) {
+  display:grid;
+  gap:2px
+}
+:where([data-screen="vendedores"]) .seller-detail-card>header b {
+  font-size:12px;
+  color:#321918
+}
+:where([data-screen="vendedores"]) .seller-detail-card>header small {
+  font-size:9px;
+  color:#896c66
+}
+:where([data-screen="vendedores"]) .seller-detail-card>header>span {
+  margin-left:auto;
+  width:21px;
+  height:21px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  font-size:14px;
+  font-weight:800
+}
+:where([data-screen="vendedores"]) .seller-detail-card>header .up {
+  background:#b7ffc1;
+  color:#159527
+}
+:where([data-screen="vendedores"]) .seller-detail-card>header .down {
+  background:#ffe0e0;
+  color:#c43535
+}
+:where([data-screen="vendedores"]) .seller-financials {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:7px;
+  margin:12px 0
+}
+:where([data-screen="vendedores"]) .seller-financials>div {
+  display:grid;
+  gap:3px;
+  border-radius:7px;
+  padding:8px 5px;
+  text-align:center
+}
+:where([data-screen="vendedores"]) .seller-financials small {
+  font-size:8px
+}
+:where([data-screen="vendedores"]) .seller-financials b {
+  font-size:9px
+}
+:where([data-screen="vendedores"]) .seller-profit {
+  background:#c8ffd1;
+  color:#148828
+}
+:where([data-screen="vendedores"]) .seller-expenses {
+  background:#ffd7d7;
+  color:#9e1717
+}
+:where([data-screen="vendedores"]) .seller-commission {
+  background:#d9e1ff;
+  color:#2858b5
+}
+:where([data-screen="vendedores"]) .seller-active-works {
+  display:grid;
+  gap:5px
+}
+:where([data-screen="vendedores"]) .seller-active-works>span {
+  font-size:10px;
+  font-weight:800;
+  color:#6a2422
+}
+:where([data-screen="vendedores"]) .seller-active-works button {
+  display:grid;
+  gap:2px;
+  text-align:left;
+  border:1px solid #c9bfba;
+  border-radius:7px;
+  background:#fff;
+  padding:7px 9px;
+  box-shadow:0 1px 2px #0002
+}
+:where([data-screen="vendedores"]) .seller-active-works button>small {
+  font-size:8px;
+  color:#866d68
+}
+:where([data-screen="vendedores"]) .seller-active-works button>div {
+  display:flex;
+  justify-content:space-between;
+  gap:8px
+}
+:where([data-screen="vendedores"]) .seller-active-works button b {
+  font-size:10px;
+  color:#221817
+}
+:where([data-screen="vendedores"]) .seller-active-works button strong {
+  font-size:9px;
+  color:#321918
+}
+:where([data-screen="vendedores"]) .seller-active-works button em {
+  font-size:8px;
+  color:#745d58;
+  font-style:normal
+}
+:where([data-screen="vendedores"]) .seller-chart {
+  display:flex;
+  align-items:center;
+  gap:14px;
+  margin-top:12px;
+  padding:10px;
+  border:1px solid #c9bfba;
+  border-radius:7px
+}
+:where([data-screen="vendedores"]) .chart-ring {
+  width:70px;
+  height:70px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  position:relative;
+  flex:0 0 auto
+}
+:where([data-screen="vendedores"]) .chart-ring::after {
+  content:'';
+  position:absolute;
+  inset:15px;
+  background:#fff;
+  border-radius:50%
+}
+:where([data-screen="vendedores"]) .chart-ring span {
+  position:relative;
+  z-index:1;
+  font-size:10px;
+  font-weight:800
+}
+:where([data-screen="vendedores"]) .seller-chart>div:last-child {
+  display:grid;
+  gap:4px
+}
+:where([data-screen="vendedores"]) .seller-chart b {
+  font-size:10px;
+  color:#4d2523
+}
+:where([data-screen="vendedores"]) .seller-chart small {
+  font-size:8px;
+  color:#57413d
+}
+:where([data-screen="vendedores"]) .seller-chart small i {
+  display:inline-block;
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  margin-right:4px
+}
+:where([data-screen="vendedores"]) .chart-done {
+  background:#16b52a
+}
+:where([data-screen="vendedores"]) .chart-active {
+  background:#f5a11d
+}
+:where([data-screen="vendedores"]) .chart-cancelled {
+  background:#7422c5
+}

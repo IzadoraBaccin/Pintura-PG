@@ -1,0 +1,295 @@
+/* Estilos exclusivos da tela obras. Seletores limitados por data-screen. */
+
+:where([data-screen="obras"]) .page-head {
+  display:flex;
+  align-items:end;
+  justify-content:space-between;
+  margin-bottom:27px
+}
+:where([data-screen="obras"]) .page-head>div>span {
+  font-size:11px;
+  letter-spacing:.1em;
+  font-weight:800;
+  color:#7b8b80
+}
+:where([data-screen="obras"]) .page-head h1 {
+  font:800 30px Manrope;
+  margin:4px 0 0;
+  color:#183526;
+  letter-spacing:-.04em
+}
+:where([data-screen="obras"]) .page-head button {
+  border:1px solid #dbe4dc;
+  background:#fff;
+  border-radius:7px;
+  color:#405a4a;
+  font-size:13px;
+  padding:9px 12px;
+  display:flex;
+  align-items:center;
+  gap:5px
+}
+:where([data-screen="obras"]) .primary {
+  border:0!important;
+  background:#e86523!important;
+  color:#fff!important;
+  border-radius:8px!important;
+  padding:10px 14px!important;
+  font-size:13px!important;
+  font-weight:700!important;
+  box-shadow:0 4px 10px #d4552025
+}
+:where([data-screen="obras"]) .primary svg {
+  width:17px
+}
+:where([data-screen="obras"]) .progress {
+  height:8px;
+  background:#e9eeea;
+  border-radius:99px;
+  overflow:hidden
+}
+:where([data-screen="obras"]) .progress i {
+  height:100%;
+  display:block;
+  background:#e56a2a;
+  border-radius:99px
+}
+:where([data-screen="obras"]) .tag {
+  background:#eef5ef;
+  color:#367355;
+  padding:4px 7px;
+  border-radius:99px;
+  font-size:10px;
+  font-weight:700;
+  white-space:nowrap
+}
+:where([data-screen="obras"]) .work-grid {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:15px
+}
+:where([data-screen="obras"]) .work-card {
+  background:#fff;
+  border:1px solid #e0e8e1;
+  border-radius:11px;
+  padding:18px
+}
+:where([data-screen="obras"]) .work-title {
+  display:flex;
+  align-items:center;
+  gap:9px
+}
+:where([data-screen="obras"]) .work-title>div {
+  display:grid;
+  gap:3px
+}
+:where([data-screen="obras"]) .work-title b {
+  font:700 15px Manrope
+}
+:where([data-screen="obras"]) .work-title small {
+  font-size:11px;
+  color:#7d8e83
+}
+:where([data-screen="obras"]) .work-title button {
+  border:0;
+  background:transparent;
+  margin-left:auto;
+  color:#77897d
+}
+:where([data-screen="obras"]) .work-title svg {
+  width:17px
+}
+:where([data-screen="obras"]) .health {
+  width:9px;
+  height:9px;
+  border-radius:50%
+}
+:where([data-screen="obras"]) .health.healthy {
+  background:#48a36c
+}
+:where([data-screen="obras"]) .health.attention {
+  background:#dda42c
+}
+:where([data-screen="obras"]) .health.critical {
+  background:#d8544c
+}
+:where([data-screen="obras"]) .work-card>.tag {
+  display:inline-block;
+  margin:14px 0
+}
+:where([data-screen="obras"]) .work-progress>span {
+  font-size:11px;
+  display:flex;
+  justify-content:space-between;
+  margin-bottom:6px;
+  color:#65796d
+}
+:where([data-screen="obras"]) .work-card footer {
+  border-top:1px solid #edf1ed;
+  margin-top:16px;
+  padding-top:10px;
+  color:#7a8d80;
+  font-size:11px
+}
+:where([data-screen="obras"]) .work-card footer button {
+  float:right;
+  border:0;
+  background:transparent;
+  color:#d65d20;
+  font-weight:700;
+  font-size:11px
+}
+@media(max-width:900px) {
+  :where([data-screen="obras"]) .work-grid {
+    grid-template-columns:1fr
+  }
+}
+@media(max-width:560px) {
+  :where([data-screen="obras"]) .page-head h1 {
+    font-size:25px
+  }
+  :where([data-screen="obras"]) .page-head {
+    align-items:start;
+    gap:10px
+  }
+  :where([data-screen="obras"]) .page-head .primary {
+    padding:9px 10px!important;
+    font-size:11px!important
+  }
+}
+:where([data-screen="obras"]) .page-head {
+  margin:-4px -12px 16px;
+  padding:12px 17px;
+  background:#fff;
+  align-items:center;
+  border-bottom:1px solid var(--line)
+}
+:where([data-screen="obras"]) .page-head>div>span {
+  display:none
+}
+:where([data-screen="obras"]) .page-head h1 {
+  font:700 16px Manrope;
+  color:var(--ink);
+  letter-spacing:0
+}
+:where([data-screen="obras"]) .page-head .period {
+  font-size:10px;
+  padding:6px 7px
+}
+:where([data-screen="obras"]) .page-head .primary {
+  font-size:0!important;
+  width:32px;
+  height:32px;
+  padding:0!important;
+  border-radius:50%!important;
+  box-shadow:0 1px 4px #0004!important
+}
+:where([data-screen="obras"]) .page-head .primary svg {
+  width:18px
+}
+:where([data-screen="obras"]) .progress {
+  height:6px
+}
+:where([data-screen="obras"]) .progress i {
+  background:var(--brand)
+}
+:where([data-screen="obras"]) .work-grid {
+  grid-template-columns:1fr;
+  gap:10px
+}
+:where([data-screen="obras"]) .work-card {
+  border:0;
+  border-radius:5px;
+  padding:12px;
+  box-shadow:0 2px 3px #0003
+}
+:where([data-screen="obras"]) .work-title b {
+  font-size:13px;
+  color:var(--ink)
+}
+:where([data-screen="obras"]) .work-title small {
+  font-size:9px
+}
+:where([data-screen="obras"]) .work-card footer {
+  font-size:9px;
+  margin-top:11px;
+  padding-top:8px
+}
+:where([data-screen="obras"]) .work-card footer button {
+  color:var(--brand)
+}
+:where([data-screen="obras"]) .tag {
+  font-size:8px;
+  background:#f2e3dc;
+  color:var(--ink)
+}
+:where([data-screen="obras"]) .work-grid>.work-card {
+  border:1px solid #e7dbd7
+}
+main:where([data-screen="obras"])>section {
+  margin-bottom:var(--frame-gap)!important
+}
+:where([data-screen="obras"]) .work-grid {
+  gap:12px
+}
+:where([data-screen="obras"]) .page-head {
+  margin-bottom:var(--frame-gap)
+}
+:where([data-screen="obras"]) .work-title b {
+  font-size:16px
+}
+:where([data-screen="obras"]) .work-title small {
+  font-size:11px
+}
+:where([data-screen="obras"]) .work-card>.tag {
+  font-size:10px;
+  padding:5px 8px
+}
+:where([data-screen="obras"]) .work-progress>span {
+  font-size:12px
+}
+:where([data-screen="obras"]) .work-card footer {
+  font-size:11px;
+  padding-top:10px
+}
+:where([data-screen="obras"]) .work-card footer button {
+  font-size:11px
+}
+:where([data-screen="obras"]) .work-title button svg {
+  width:21px;
+  height:21px
+}
+/* Ficha da obra e lista de todos os vendedores. */
+.works-filters {display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.works-filters label {display:grid;gap:5px;font-size:11px;color:var(--ink)}
+.works-filters input,.works-filters select {width:100%;min-width:0;padding:9px;border:1px solid #d6c7c2;border-radius:6px;background:white}
+.works-count {font-size:12px;color:#79635e}
+.work-open {text-align:left;cursor:pointer;color:inherit;width:100%;font:inherit}
+.work-open:focus-visible,.work-detail button:focus-visible,.add-work-photo:focus-within {outline:3px solid #ec7a33;outline-offset:3px}
+.work-open .work-title>svg {margin-left:auto;flex-shrink:0;color:var(--ink)}
+.work-open footer span {float:right;color:var(--ink)}
+.work-detail-header {display:flex;align-items:center;gap:20px;background:var(--brand);color:white;padding:16px;margin:-17px -12px 16px}
+.work-detail-header button {display:grid;place-items:center;border:0;background:transparent;color:white;cursor:pointer}
+.work-detail-header span {font-size:14px;font-weight:600}
+.work-detail-title {display:flex;gap:10px;align-items:start;justify-content:space-between;margin-bottom:12px}
+.work-detail-title h1 {font-size:18px;margin:0;color:#251b19;overflow-wrap:anywhere}
+.work-detail-title p {font-size:12px;margin:4px 0}
+.work-status {background:#f5ac79;color:#76320f;border-radius:5px;padding:5px 8px;font-size:10px;white-space:nowrap}
+.work-detail .detail-card {background:white;border:1px solid #ded0cb;border-radius:6px;padding:14px;margin-bottom:14px!important;box-shadow:0 2px 4px #0002}
+.detail-card h2 {display:flex;gap:7px;align-items:center;font-size:16px;color:var(--ink);margin:0 0 12px}
+.detail-card h2 svg {width:18px;height:18px}
+.detail-row {display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #e5dcda;font-size:12px}
+.detail-row strong {text-align:right;font-weight:600;overflow-wrap:anywhere;max-width:60%}
+.detail-row:last-child {border:0}
+.detail-address {padding-top:10px;font-size:12px;line-height:1.5}
+.detail-address small {color:#87736e}
+.detail-address p {margin:3px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.work-photo-grid {display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.work-photo-grid a {display:block;aspect-ratio:3/4;overflow:hidden;border-radius:6px;border:1px solid #cbbcb5}
+.work-photo-grid img {width:100%;height:100%;object-fit:cover}
+.add-work-photo {position:relative;display:flex;flex-direction:column;gap:8px;align-items:center;justify-content:center;aspect-ratio:3/4;border:1px solid #b9aaa3;border-radius:6px;background:#dbd1cb;color:var(--ink);cursor:pointer;font-size:13px}
+.add-work-photo svg {width:35px;height:35px}
+.add-work-photo input {position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.detail-empty {font-size:12px;color:#89716c}
+
+.work-photo-grid > div { overflow:hidden; border-radius:6px; aspect-ratio:3/4; }

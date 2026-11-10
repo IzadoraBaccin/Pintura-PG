@@ -1,0 +1,330 @@
+/* Estilos exclusivos da tela financeiro. Seletores limitados por data-screen. */
+
+/* Gráfico de rosca e legenda do resumo financeiro. */
+:where([data-screen="financeiro"]) .financial-chart-description {
+  margin: 8px 0 0;
+  color: #7d6360;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+:where([data-screen="financeiro"]) .financial-donut {
+  display: block;
+  width: min(100%, 260px);
+  height: auto;
+  margin: 8px auto;
+}
+
+:where([data-screen="financeiro"]) .financial-donut text {
+  text-anchor: middle;
+  dominant-baseline: middle;
+  font-family: 'DM Sans', Arial, sans-serif;
+}
+
+:where([data-screen="financeiro"]) .financial-donut-percentage {
+  font-size: 11px;
+  font-weight: 800;
+  fill: #241524;
+}
+
+:where([data-screen="financeiro"]) .financial-donut-caption {
+  font-size: 9px;
+  fill: #7d6360;
+}
+
+:where([data-screen="financeiro"]) .financial-donut-total {
+  font-size: 11px;
+  font-weight: 800;
+  fill: var(--ink);
+}
+
+:where([data-screen="financeiro"]) .financial-chart-legend {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+:where([data-screen="financeiro"]) .financial-chart-legend li {
+  display: grid;
+  grid-template-columns: 10px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 0;
+  border-top: 1px solid #eee5e2;
+  color: #6f514c;
+  font-size: 11px;
+}
+
+:where([data-screen="financeiro"]) .financial-chart-legend strong {
+  color: var(--ink);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+:where([data-screen="financeiro"]) .financial-chart-color {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+:where([data-screen="financeiro"]) .page-head {
+  display:flex;
+  align-items:end;
+  justify-content:space-between;
+  margin-bottom:27px
+}
+:where([data-screen="financeiro"]) .page-head>div>span,
+:where([data-screen="financeiro"]) .section-label {
+  font-size:11px;
+  letter-spacing:.1em;
+  font-weight:800;
+  color:#7b8b80
+}
+:where([data-screen="financeiro"]) .page-head h1 {
+  font:800 30px Manrope;
+  margin:4px 0 0;
+  color:#183526;
+  letter-spacing:-.04em
+}
+:where([data-screen="financeiro"]) .page-head button {
+  border:1px solid #dbe4dc;
+  background:#fff;
+  border-radius:7px;
+  color:#405a4a;
+  font-size:13px;
+  padding:9px 12px;
+  display:flex;
+  align-items:center;
+  gap:5px
+}
+:where([data-screen="financeiro"]) .panel h2 {
+  font:700 18px Manrope;
+  color:#213a2c;
+  margin:4px 0 0;
+  letter-spacing:-.02em
+}
+:where([data-screen="financeiro"]) .metric-grid {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:14px;
+  margin-bottom:26px
+}
+:where([data-screen="financeiro"]) .metric {
+  background:white;
+  border:1px solid #e3e9e3;
+  border-radius:10px;
+  padding:17px;
+  min-height:116px;
+  display:grid;
+  align-content:start;
+  gap:7px
+}
+:where([data-screen="financeiro"]) .metric span {
+  font-size:12px;
+  color:#718278
+}
+:where([data-screen="financeiro"]) .metric strong {
+  font:700 21px Manrope;
+  color:#213a2c;
+  letter-spacing:-.04em
+}
+:where([data-screen="financeiro"]) .metric small {
+  font-size:11px;
+  color:#668474
+}
+:where([data-screen="financeiro"]) .metric.positive {
+  border-bottom:3px solid #52a070
+}
+:where([data-screen="financeiro"]) .metric.negative {
+  border-bottom:3px solid #dd6357
+}
+:where([data-screen="financeiro"]) .dashboard-grid {
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  gap:16px;
+  margin-bottom:26px
+}
+:where([data-screen="financeiro"]) .panel {
+  background:#fff;
+  border:1px solid #e3e9e3;
+  border-radius:11px;
+  padding:20px
+}
+:where([data-screen="financeiro"]) .due {
+  display:grid;
+  grid-template-columns:65px 1fr auto;
+  gap:10px;
+  padding:13px 0;
+  border-top:1px solid #edf1ed;
+  font-size:12px
+}
+:where([data-screen="financeiro"]) .due b {
+  color:#d65d20
+}
+:where([data-screen="financeiro"]) .due span {
+  color:#52695a
+}
+:where([data-screen="financeiro"]) .due strong {
+  color:#263f30
+}
+:where([data-screen="financeiro"]) .dre {
+  margin-top:12px
+}
+:where([data-screen="financeiro"]) .dre div {
+  display:flex;
+  justify-content:space-between;
+  padding:10px 0;
+  border-top:1px solid #edf1ed;
+  font-size:12px
+}
+:where([data-screen="financeiro"]) .dre dd {
+  margin:0;
+  color:#2b4736
+}
+:where([data-screen="financeiro"]) .dre .total {
+  font-weight:700;
+  background:#eff7f1;
+  padding:10px;
+  border-radius:6px
+}
+@media(max-width:900px) {
+  :where([data-screen="financeiro"]) .metric-grid {
+    grid-template-columns:1fr 1fr
+  }
+  :where([data-screen="financeiro"]) .dashboard-grid {
+    grid-template-columns:1fr
+  }
+}
+@media(max-width:560px) {
+  :where([data-screen="financeiro"]) .page-head h1 {
+    font-size:25px
+  }
+  :where([data-screen="financeiro"]) .metric-grid {
+    grid-template-columns:1fr
+  }
+  :where([data-screen="financeiro"]) .page-head {
+    align-items:start;
+    gap:10px
+  }
+  :where([data-screen="financeiro"]) .page-head .primary {
+    padding:9px 10px!important;
+    font-size:11px!important
+  }
+}
+:where([data-screen="financeiro"]) .page-head {
+  margin:-4px -12px 16px;
+  padding:12px 17px;
+  background:#fff;
+  align-items:center;
+  border-bottom:1px solid var(--line)
+}
+:where([data-screen="financeiro"]) .page-head>div>span {
+  display:none
+}
+:where([data-screen="financeiro"]) .page-head h1 {
+  font:700 16px Manrope;
+  color:var(--ink);
+  letter-spacing:0
+}
+:where([data-screen="financeiro"]) .page-head .period {
+  font-size:10px;
+  padding:6px 7px
+}
+:where([data-screen="financeiro"]) .page-head .primary {
+  font-size:0!important;
+  width:32px;
+  height:32px;
+  padding:0!important;
+  border-radius:50%!important;
+  box-shadow:0 1px 4px #0004!important
+}
+:where([data-screen="financeiro"]) .page-head .primary svg {
+  width:18px
+}
+:where([data-screen="financeiro"]) .section-label {
+  font-size:9px;
+  color:#967b76;
+  letter-spacing:.06em
+}
+:where([data-screen="financeiro"]) .panel h2 {
+  font-size:15px;
+  color:var(--ink);
+  margin-top:2px
+}
+:where([data-screen="financeiro"]) .metric-grid {
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+  margin-bottom:13px
+}
+:where([data-screen="financeiro"]) .metric {
+  min-height:75px;
+  padding:10px;
+  border:0;
+  border-radius:5px;
+  box-shadow:0 2px 3px #0003;
+  gap:3px
+}
+:where([data-screen="financeiro"]) .metric span {
+  font-size:9px;
+  color:#7d6360
+}
+:where([data-screen="financeiro"]) .metric strong {
+  font-size:14px;
+  color:var(--ink)
+}
+:where([data-screen="financeiro"]) .metric small {
+  font-size:8px
+}
+:where([data-screen="financeiro"]) .dashboard-grid {
+  grid-template-columns:1fr;
+  gap:11px;
+  margin-bottom:13px
+}
+:where([data-screen="financeiro"]) .panel {
+  border:0;
+  border-radius:5px;
+  padding:13px;
+  box-shadow:0 2px 3px #0003
+}
+:where([data-screen="financeiro"]) .due {
+  font-size:10px;
+  padding:9px 0
+}
+:where([data-screen="financeiro"]) .dre div {
+  font-size:10px
+}
+:where([data-screen="financeiro"]) .metric-grid {
+  background:#fff;
+  border-radius:6px;
+  padding:11px;
+  box-shadow:0 2px 3px #0003;
+  margin-bottom:14px
+}
+:where([data-screen="financeiro"]) .metric-grid .metric {
+  box-shadow:none;
+  border:1px solid #eadfdb
+}
+:where([data-screen="financeiro"]) .metric-grid .metric.positive {
+  border-bottom:3px solid #52a070
+}
+:where([data-screen="financeiro"]) .metric-grid .metric.negative {
+  border-bottom:3px solid #dd6357
+}
+:where([data-screen="financeiro"]) .dashboard-grid>.panel {
+  border:1px solid #e7dbd7
+}
+main:where([data-screen="financeiro"])>section,
+main:where([data-screen="financeiro"])>.metric-grid {
+  margin-bottom:var(--frame-gap)!important
+}
+:where([data-screen="financeiro"]) .metric-grid,
+:where([data-screen="financeiro"]) .dashboard-grid {
+  gap:12px
+}
+:where([data-screen="financeiro"]) .page-head {
+  margin-bottom:var(--frame-gap)
+}
+:where([data-screen="financeiro"]) .panel h2 {
+  font-size:16px!important;
+  line-height:1.2
+}

@@ -1,91 +1,148 @@
-import { useState, type ReactNode } from 'react';
-import { Bell, Building2, CheckCircle2, ChevronRight, CircleDollarSign, Coins, Flag, HandCoins, Home, LayoutDashboard, Menu, Plus, Search, Settings, Target, Users, X } from 'lucide-react';
-type Role = 'ADMINISTRADOR' | 'VENDEDOR';
-type Page = 'central' | 'clientes' | 'crm' | 'vendas' | 'obras' | 'novaobra' | 'financeiro' | 'comissoes' | 'vendedores';
-type Profile = {
-    name: string;
-    photo: string;
-};
+﻿import { useEffect, useState } from 'react';
+import { Bell, Building2, CheckCircle2, CircleDollarSign, Coins, Home, LayoutDashboard, Menu, Plus, Settings, Target, Users, X } from 'lucide-react';
+import type { Role, Page, Profile } from './app-types';
+import ProfileAvatar from './components/ProfileAvatar';
+import Login from './login';
+import HomeScreen from './home';
+import Customers from './clientes';
+import CRM from './crm';
+import Works from './obras';
+import ProjectForm from './nova-obra';
+import Sale from './vendas';
+import Finance from './financeiro';
+import Commissions from './comissoes';
+import Sellers from './vendedores';
+import { loadProjects, persistProject } from './services/projects';
+import { currentUser, logout, loadSellers, request } from './services/api';
+import type { SessionUser, Seller } from './services/api';
+import type { ProjectRecord } from './project-model';
+import { pageTitles, readRoute, routeHash } from './navigation';
+import type { AppRoute } from './navigation';
+import { SettingsScreen, NotificationsScreen } from './system-screens';
+// Visualização temporária disponível somente no servidor de desenvolvimento.
+const localPreview = import.meta.env.DEV && new URLSearchParams(window.location.search).get('preview') === '1';
 export default function App() {
-    const [role, setRole] = useState<Role>('ADMINISTRADOR'), [profile, setProfile] = useState<Profile>({ name: '', photo: '' }), [signed, setSigned] = useState(() => new URLSearchParams(window.location.search).get('view') === 'home'), [page, setPage] = useState<Page>('central'), [menu, setMenu] = useState(false), [toast, setToast] = useState('');
+    const [projectState, setProjectState] = useState<{ records: ProjectRecord[]; error: string }>({ records: [], error: '' });
+    const [role, setRole] = useState<Role>('VENDEDOR'), [profile, setProfile] = useState<Profile>({ name: '', photo: '' });
+    const [signed, setSigned] = useState(false), [checking, setChecking] = useState(true), [loading, setLoading] = useState(false);
+    const [route, setRoute] = useState(readRoute), [menu, setMenu] = useState(false), [toast, setToast] = useState('');
+    const [sellers,setSellers] = useState<Seller[]>([]), [userId,setUserId] = useState('');
+    const enter = (user: SessionUser) => { setUserId(user.id); setRole(user.role); setProfile({ name: user.name, photo: user.photo || '' }); setSigned(true); };
+    useEffect(() => {
+        if (localPreview) {
+            enter({ id: 'preview', name: 'Prévia do sistema', email: '', role: 'ADMINISTRADOR', photo: '' });
+            setChecking(false);
+            return;
+        }
+        let active = true; currentUser().then(user => { if (active) enter(user); }).catch(() => {}).finally(() => { if (active) setChecking(false); }); return () => { active = false; };
+    }, []);
+    useEffect(() => {
+        if (!signed) return;
+        if (localPreview) return;
+        let active = true; setLoading(true);
+        Promise.all([loadProjects(),loadSellers()]).then(([records,users]) => { if (active) { setProjectState({ records, error: '' }); setSellers(users); } })
+            .catch(err => { if (active) setProjectState({ records: [], error: err instanceof Error ? err.message : 'Não foi possível carregar as obras.' }); })
+            .finally(() => { if (active) setLoading(false); });
+        return () => { active = false; };
+    }, [signed]);
+    const { page, project: selectedProject, origin: projectOrigin } = route;
+    const changeRoute = (next: AppRoute) => {
+        window.location.hash = routeHash(next);
+        setRoute(next); setMenu(false); window.scrollTo(0, 0);
+    };
+    const navigate = (nextPage: Page) => changeRoute({ page: nextPage, project: null, origin: 'obras' });
+    const openProject = (id: string, origin: 'home' | 'obras') => changeRoute({ page: 'obras', project: id, origin });
+    useEffect(() => {
+        const sync = () => { setRoute(readRoute()); setMenu(false); window.scrollTo(0, 0); };
+        window.addEventListener('hashchange', sync);
+        return () => window.removeEventListener('hashchange', sync);
+    }, []);
+    useEffect(() => { document.title = `${pageTitles[page]} | PG Pinturas`; }, [page]);
+    useEffect(() => {
+        if (!menu) return;
+        const close = (event: KeyboardEvent) => { if (event.key === 'Escape') setMenu(false); };
+        const previous = document.body.style.overflow;
+        document.body.style.overflow = 'hidden';
+        window.addEventListener('keydown', close);
+        return () => { document.body.style.overflow = previous; window.removeEventListener('keydown', close); };
+    }, [menu]);
     const notify = (text: string) => { setToast(text); window.setTimeout(() => setToast(''), 2500); };
-    const nav = role === 'ADMINISTRADOR' ? [['central', 'Central de Gestão', LayoutDashboard], ['crm', 'Comercial / CRM', Target], ['obras', 'Obras', Building2], ['financeiro', 'Financeiro', CircleDollarSign], ['vendedores', 'Vendedores', Users], ['comissoes', 'Comissões', Coins], ['clientes', 'Clientes', Users]] as const : [['central', 'Início', Home], ['clientes', 'Clientes', Users], ['crm', 'Oportunidades', Target], ['obras', 'Minhas Obras', Building2], ['comissoes', 'Comissão', Coins]] as const;
+    const saveProject = async (project: ProjectRecord) => {
+        if (localPreview) { notify('Prévia visual: entre com seu login para salvar obras.'); return false; }
+        try {
+            const saved = await persistProject(project);
+            setProjectState(current => ({ records: current.records.some(p => p.id === saved.id) ? current.records.map(p => p.id === saved.id ? saved : p) : [saved, ...current.records], error: '' }));
+            return true;
+        } catch (err) { notify(err instanceof Error ? err.message : 'Não foi possível salvar a obra.'); return false; }
+    };
+    const signOut = async () => {
+        if (localPreview) { window.location.href = window.location.pathname; return; }
+        try { await logout(); setSigned(false); setProjectState({ records: [], error: '' }); navigate('central'); }
+        catch { notify('Não foi possível sair. Tente novamente.'); }
+    };
+    const nav = role === 'ADMINISTRADOR' ? [['central', 'Central de Gestão', LayoutDashboard], ['crm', 'Comercial / CRM', Target],
+        ['obras', 'Obras', Building2], ['financeiro', 'Financeiro', CircleDollarSign], ['vendedores', 'Vendedores', Users],
+        ['comissoes', 'Comissões', Coins], ['clientes', 'Clientes', Users], ['novaobra', 'Nova obra', Plus], ['vendas', 'Nova venda', Plus]] as const : [['central', 'Início', Home],
+        ['clientes', 'Clientes', Users], ['crm', 'Oportunidades', Target], ['obras', 'Minhas Obras', Building2],
+        ['novaobra', 'Nova obra', Plus], ['vendas', 'Nova Venda', Plus], ['comissoes', 'Comissão', Coins]] as const;
+    if (checking) return <div className='login'><p role='status'>Carregando sessão...</p></div>;
     if (!signed)
-        return <Login role={role} setRole={setRole} profile={profile} setProfile={setProfile} enter={() => setSigned(true)}/>;
-    return <div className={`app-shell ${role === 'ADMINISTRADOR' ? 'role-admin' : 'role-seller'}`}><aside className={menu ? 'sidebar show' : 'sidebar'}><div className="brand"><span>PG</span><div><b>PG Pinturas</b><small>Gestão Comercial</small></div><button className="mobile-close" onClick={() => setMenu(false)}><X /></button></div><div className="user-card"><ProfileAvatar profile={profile}/><div><b>{profile.name || 'Perfil não conectado'}</b><small>{role === 'ADMINISTRADOR' ? 'Administrador' : 'Vendedor'}</small></div></div><nav>{nav.map(([id, label, Icon]) => <button key={id} className={page === id ? 'active' : ''} onClick={() => { setPage(id); setMenu(false); }}><Icon />{label}</button>)}</nav><div className="sidebar-footer"><button onClick={() => { setRole(role === 'ADMINISTRADOR' ? 'VENDEDOR' : 'ADMINISTRADOR'); setPage('central'); }}><Users />Alternar perfil</button><button><Settings />Configurações</button></div></aside><section className="content"><header className="topbar"><button className="menu-btn" onClick={() => setMenu(true)}><Menu /></button><strong>{page === 'central' ? 'Home' : page === 'obras' || page === 'novaobra' ? 'Obras' : page === 'crm' ? 'Oportunidades' : 'PG Pinturas'}</strong><button className="bell"><Bell /><i /></button></header><main>{page === 'central' && <><Welcome profile={profile} role={role}/>{<Management go={setPage} role={role}/>}</>}{page === 'clientes' && <Customers notify={notify}/>} {page === 'crm' && <CRM notify={notify}/>} {page === 'obras' && <Works notify={notify} open={() => setPage('novaobra')}/>} {page === 'novaobra' && <ProjectForm notify={notify} done={() => setPage('obras')}/>} {page === 'vendas' && <Sale notify={notify}/>} {page === 'financeiro' && <Finance />} {page === 'comissoes' && <Commissions role={role}/>} {page === 'vendedores' && <Sellers />}</main><nav className="bottom-nav"><button onClick={() => setPage('central')}><Home /></button><button onClick={() => setPage('obras')}><Building2 /></button><button className="quick-add" onClick={() => setPage('novaobra')}><Plus /></button><button onClick={() => setMenu(true)}><Settings /></button></nav></section>{toast && <div className="toast"><CheckCircle2 />{toast}</div>}</div>;
+        return <Login enter={enter}/>;
+    return <div className={`app-shell ${role === 'ADMINISTRADOR' ? 'role-admin' : 'role-seller'}`}>
+        <button className={`menu-backdrop ${menu ? 'visible' : ''}`} aria-label="Fechar menu" tabIndex={menu ? 0 : -1} onClick={() => setMenu(false)}/><aside aria-label="Menu principal" inert={!menu} className={menu ? 'sidebar show' : 'sidebar'}>
+            <div className="brand"><span>PG</span><div>
+            <b>PG Pinturas</b>
+            <small>Gestão Comercial</small>
+            </div>
+                <button className="mobile-close" aria-label="Fechar menu" onClick={() => setMenu(false)}><X /></button>
+            </div>
+            <div className="user-card"><ProfileAvatar profile={profile}/><div>
+                <b>{profile.name}</b>
+                <small>{role === 'ADMINISTRADOR' ? 'Administrador' : 'Vendedor'}</small>
+            </div>
+            </div>
+
+        <nav aria-label="Telas do sistema">{nav.map(([id, label, Icon]) => <button key={id} aria-current={page === id ? 'page' : undefined} className={page === id ? 'active' : ''} onClick={() => {
+                navigate(id);
+                setMenu(false);
+            }}><Icon />{label}
+            </button>)}
+        </nav>
+
+        <div className="sidebar-footer">
+            <button onClick={() => navigate('configuracoes')}><Settings />Configurações
+            </button>
+            </div>
+                </aside>
+                    <section className="content">
+                        <header className="topbar">
+                            <button className="menu-btn" aria-label="Abrir menu" aria-expanded={menu} onClick={() => setMenu(true)}><Menu /></button>
+                            <strong>{selectedProject ? 'Detalhes da obra' : pageTitles[page]}</strong>
+                            <button className="bell" aria-label="Abrir notificações" onClick={() => navigate('notificacoes')}><Bell />{projectState.records.some(p => p.due && p.paidInstallments < p.installments) && <i />}</button>
+                        </header>
+
+                        <main aria-busy={loading} data-screen={page === 'central' ? 'home' : page === 'novaobra' ? 'nova-obra' : page}>{page === 'central' && <HomeScreen profile={profile} role={role} go={navigate} projects={projectState.records} openProject={id => openProject(id, 'home')}/>}
+    {page === 'clientes' && <Customers notify={notify}/>}
+                            {page === 'crm' && <CRM notify={notify}/>}
+                            {page === 'obras' && <>{loading && <p role='status'>Carregando obras...</p>}{projectState.error && <p role="alert">{projectState.error}</p>}<Works selected={selectedProject} onSelect={id => openProject(id, 'obras')} backLabel={projectOrigin === 'home' ? 'Voltar para Home' : 'Voltar para obras'} onBack={() => { navigate(projectOrigin === 'home' ? 'central' : 'obras'); window.scrollTo(0, 0); }} projects={projectState.records} role={role} update={saveProject} notify={notify} open={() => navigate('novaobra')}/></>}
+                            {page === 'novaobra' && <ProjectForm sellers={role==='VENDEDOR'?sellers.filter(s=>s.id===userId):sellers} defaultSellerId={role==='VENDEDOR'?userId:null} cancel={() => navigate('obras')} done={async project => { if (!await saveProject(project)) return false; notify('Obra criada com sucesso!'); navigate('obras'); return true; }}/>} 
+                            {page === 'vendas' && <Sale notify={notify}/>} 
+                            {page === 'financeiro' && <Finance />} 
+                            {page === 'comissoes' && <Commissions role={role}/>}
+                            {page === 'vendedores' && <Sellers sellers={sellers}/>}
+{page === 'configuracoes' && <SettingsScreen profile={profile} role={role} save={async next => { try { const user=await request<SessionUser>('/auth/me',{method:'PATCH',body:JSON.stringify({name:next.name})}); setProfile({name:user.name,photo:user.photo}); notify('Perfil atualizado!'); } catch(err) { notify(err instanceof Error?err.message:'Não foi possível atualizar o perfil.'); } }} logout={() => void signOut()}/>}
+{page === 'notificacoes' && <NotificationsScreen projects={projectState.records} open={id => openProject(id, 'obras')}/>}
+                        </main>
+                        
+                        <nav className="bottom-nav" aria-label="Atalhos">
+                            <button aria-label="Início" aria-current={page === 'central' ? 'page' : undefined} onClick={() => navigate('central')}><Home /></button>
+                            <button aria-label="Obras" aria-current={page === 'obras' ? 'page' : undefined} onClick={() => navigate('obras')}><Building2 /></button>
+                            <button className="quick-add" aria-label="Cadastrar nova obra" onClick={() => navigate('novaobra')}><Plus />
+                            </button>
+                            <button aria-label="Configurações" aria-current={page === 'configuracoes' ? 'page' : undefined} onClick={() => navigate('configuracoes')}><Settings /></button>
+                        </nav>
+                    </section>{toast && <div className="toast" role="status"><CheckCircle2 />{toast}</div>}</div>;
 }
-function Login({ role, setRole, profile, setProfile, enter }: {
-    role: Role;
-    setRole: (r: Role) => void;
-    profile: Profile;
-    setProfile: (profile: Profile) => void;
-    enter: () => void;
-}) { const photo = (file?: File) => { if (!file)
-    return; const reader = new FileReader(); reader.onload = () => setProfile({ ...profile, photo: String(reader.result) }); reader.readAsDataURL(file); }; return <div className="login"><section><div className="login-brand"><span>PG</span><b>PG Pinturas</b><small>Gestão Comercial e Obras</small></div><h1>Bem-vindo</h1><p>Complete seus dados para visualizar a Home com seu perfil.</p><div className="profile-upload"><ProfileAvatar profile={profile}/><label>Foto do perfil<input type="file" accept="image/*" onChange={e => photo(e.target.files?.[0])}/></label></div><label>Nome completo<input value={profile.name} onChange={e => setProfile({ ...profile, name: e.target.value })}/></label><label>E-mail<input type="email" placeholder="Digite seu e-mail"/></label><label>Senha<input type="password" placeholder="Digite sua senha"/></label><div className="role-picker"><button className={role === 'ADMINISTRADOR' ? 'selected' : ''} onClick={() => setRole('ADMINISTRADOR')}>Administrador</button><button className={role === 'VENDEDOR' ? 'selected' : ''} onClick={() => setRole('VENDEDOR')}>Vendedor</button></div><button className="primary login-button" onClick={enter}>Entrar na plataforma <ChevronRight /></button><small className="demo-note">Acesso à interface. Autenticação ainda não conectada.</small></section></div>; }
-function Head({ eyebrow, title, action }: {
-    eyebrow: string;
-    title: string;
-    action?: ReactNode;
-}) { return <div className="page-head"><div><span>{eyebrow}</span><h1>{title}</h1></div>{action}</div>; }
-function ProfileAvatar({ profile }: {
-    profile: Profile;
-}) { const initials = profile.name.split(' ').map(word => word[0]).slice(0, 2).join(''); return <div className="avatar profile-avatar">{profile.photo ? <img src={profile.photo} alt={`Foto de ${profile.name}`}/> : initials}</div>; }
-function Welcome({ profile, role }: {
-    profile: Profile;
-    role: Role;
-}) { return <section className="welcome"><ProfileAvatar profile={profile}/><div><p>Olá, <b>{profile.name.split(' ')[0] || 'visitante'}!</b></p><span>{role === 'ADMINISTRADOR' ? 'Administrador' : 'Vendedor'}</span></div>{role === 'ADMINISTRADOR' && <button className="welcome-period">Este mês ▾</button>}</section>; }
-function Metric({ label, value, trend, tone = '' }: {
-    label: string;
-    value: string;
-    trend?: string;
-    tone?: string;
-}) { return <article className={'metric ' + tone}><span>{label}</span><strong>{value}</strong>{trend && <small>{trend}</small>}</article>; }
-function EmptyState({ children }: { children: ReactNode }) { return <p className="empty-state">{children}</p>; }
-function PendingPayments() { return <section className="pending-payments"><header><span><CircleDollarSign /> Pagamentos Pendentes</span></header><EmptyState>Nenhum pagamento disponível.</EmptyState></section>; }
-function Management({ go, role }: { go: (p: Page) => void; role: Role }) {
- return <><Head eyebrow="Visão geral" title="Central de Gestão" action={<button className="period">Este mês ▾</button>}/>
- <section className="attention"><div><span className="section-label">ATENÇÃO NECESSÁRIA</span><h2>O que pede sua atenção hoje</h2></div><div className="attention-grid"><PendingPayments /></div></section>
- <section><div className="section-head"><div><span className="section-label">RESUMO FINANCEIRO</span><h2>Resultados no período</h2></div><button onClick={() => go('financeiro')}>Ver financeiro <ChevronRight /></button></div><div className="metric-grid">{['Faturamento', 'Recebido', 'A receber', 'Lucro previsto'].map(label => <Metric key={label} label={label} value="—" trend="Sem dados disponíveis"/>)}</div></section>
- <section className="dashboard-grid">{role === 'VENDEDOR' ? <MonthlyGoal /> : <article className="panel goal"><span className="section-label">META DA EMPRESA</span><h2>—</h2><EmptyState>Meta ainda não cadastrada.</EmptyState></article>}{role === 'ADMINISTRADOR' && <article className="panel composition"><span className="section-label">FATURAMENTO POR ORIGEM</span><EmptyState>Sem dados disponíveis.</EmptyState></article>}</section>
- {role === 'ADMINISTRADOR' && <section className="panel sellers-panel"><div className="section-head"><div><span className="section-label">DESEMPENHO DOS VENDEDORES</span><h2>Quem está movimentando a operação</h2></div><button onClick={() => go('vendedores')}>Ver ranking <ChevronRight /></button></div><SellerRows /></section>}</>;
-}
-function MonthlyGoal() {
- return <article className="monthly-goal" aria-labelledby="monthly-goal-title"><header><Flag aria-hidden="true"/><div><h2 id="monthly-goal-title">Meta do Mês</h2><span>Período não definido</span></div></header><div className="monthly-goal-body"><div className="monthly-goal-ring" style={{ background: '#d8d8d8' }} role="img" aria-label="Meta ainda não cadastrada"/><div className="monthly-goal-details"><div><span>Meta: &nbsp;—</span><div className="monthly-goal-bar"/></div><div><span>Alcançado:<br/>—</span><div className="monthly-goal-bar"/></div><p>Para bater a meta:<strong>—</strong></p></div></div><EmptyState>Meta e resultados ainda não disponíveis.</EmptyState></article>;
-}
-function SellerRows() { return <div className="seller-rows"><EmptyState>Nenhum vendedor disponível.</EmptyState></div>; }
 
 
-function Customers({ notify }: { notify: (t: string) => void }) { return <><Head eyebrow="Relacionamento" title="Clientes" action={<button className="primary" onClick={() => notify('Cadastro de clientes ainda não conectado.')}><Plus />Novo cliente</button>}/><section className="panel table-panel"><div className="filters"><div className="search"><Search /><input placeholder="Buscar por nome, telefone ou cidade"/></div></div><table><thead><tr><th>Cliente</th><th>Cidade</th><th>Responsável</th><th>Última oportunidade</th></tr></thead><tbody><tr><td colSpan={4}><EmptyState>Nenhum cliente disponível.</EmptyState></td></tr></tbody></table></section></>; }
-function CRM({ notify }: { notify: (t: string) => void }) { return <><Head eyebrow="Comercial" title="Oportunidades" action={<button className="primary" onClick={() => notify('Cadastro de oportunidades ainda não conectado.')}><Plus />Nova oportunidade</button>}/><div className="pipeline-summary"><span>Pipeline bruto <b>—</b></span><span>Pipeline ponderado <b>—</b></span></div><div className="kanban">{['Prospecção', 'Orçamento', 'Negociação', 'Aguardando aprovação'].map(stage => <section className="kanban-col" key={stage}><div><b>{stage}</b></div><EmptyState>Nenhuma oportunidade disponível.</EmptyState></section>)}</div></>; }
-function Works({ open }: { notify: (t: string) => void; open: () => void }) { return <><Head eyebrow="Operação" title="Obras" action={<button className="primary" onClick={open}><Plus />Nova obra</button>}/><section className="panel"><EmptyState>Nenhuma obra disponível.</EmptyState></section></>; }
-function ProjectForm({ notify }: {
-    notify: (t: string) => void;
-    done: () => void;
-}) {
-    const [step, setStep] = useState(1), [name, setName] = useState(''), [clientName, setClientName] = useState(''), [phone, setPhone] = useState(''), [clientError, setClientError] = useState(''), [commission, setCommission] = useState<'captada' | 'repassada'>('captada');
-    const labels = ['Cliente', 'Informações', 'Financeiro', 'Responsáveis', 'Comissão'];
-    const next = () => { if (step === 1) {
-        if (!/^[A-Za-zÀ-ÿ ]{8,}$/.test(clientName.trim()))
-            return setClientError('Digite apenas letras no nome, com no mínimo 8 caracteres.');
-        if (phone.length !== 11)
-            return setClientError('O telefone deve ter exatamente 11 números.');
-        setClientError('');
-    } if (step === 5) {
-        notify('Obra não salva: conexão com o banco ainda não configurada.');
-    }
-    else
-        setStep(step + 1); };
-    return <><Head eyebrow="Operação" title="Nova obra"/><section className="sale-flow panel"><div className="sale-steps">{labels.map((l, i) => <div className={i + 1 <= step ? 'current' : ''} key={l}><i>{i + 1}</i><span>{l}</span></div>)}</div><div className="sale-content">
- {step === 1 && <><span className="section-label">DADOS DO CLIENTE</span><h2>Quem é o cliente?</h2><label>Nome do cliente<input className={clientError.includes('letras') ? 'invalid-field' : ''} value={clientName} onChange={e => { const typed = e.target.value; const hasInvalid = /[^A-Za-zÀ-ÿ ]/.test(typed); setClientName(typed.replace(/[^A-Za-zÀ-ÿ ]/g, '')); setClientError(hasInvalid ? 'Apenas letras.' : ''); }} placeholder="Digite o nome do cliente" autoComplete="name"/></label><label>Telefone<input className={clientError.includes('telefone') || clientError.includes('números') ? 'invalid-field' : ''} value={phone} onChange={e => { const typed = e.target.value; const hasInvalid = /\D/.test(typed); setPhone(typed.replace(/\D/g, '').slice(0, 11)); setClientError(hasInvalid ? 'Apenas números.' : ''); }} placeholder="(00) 00000-0000" inputMode="numeric"/></label>{clientError && <p className="form-error">{clientError}</p>}</>}
- {step === 2 && <><span className="section-label">INFORMAÇÕES DA OBRA</span><h2>Onde será realizada?</h2><label>Nome da obra<input value={name} onChange={e => setName(e.target.value)} placeholder="Digite o nome da obra"/></label><div className="form-grid"><label>CEP<input placeholder="00000-000"/></label><label>Cidade<input placeholder="Digite a cidade"/></label><label>Rua<input placeholder="Digite o nome da rua"/></label><label>Número<input placeholder="Digite o número" inputMode="numeric"/></label><label>Bairro<input placeholder="Digite o nome do bairro"/></label><label>Previsão de término<input type="date"/></label></div></>}
- {step === 3 && <><span className="section-label">FINANCEIRO</span><h2>Valores previstos</h2><div className="form-grid"><label>Valor da obra<input placeholder="R$ 0,00"/></label><label>Material<input placeholder="R$ 0,00"/></label><label>Mão de obra<input placeholder="R$ 0,00"/></label><label>Outros custos<input placeholder="R$ 0,00"/></label></div></>}
- {step === 4 && <><span className="section-label">RESPONSÁVEIS</span><h2>Quem acompanha a obra?</h2><label>Vendedor<select><option value="">Nenhum vendedor disponível</option></select></label><label>Pintor responsável<select><option>Selecione o pintor</option></select></label></>}
- {step === 5 && <FinalCommission commission={commission} setCommission={setCommission}/>}<div className="flow-actions"><button disabled={step === 1} onClick={() => setStep(step - 1)}>Voltar</button><button className="primary" onClick={next}>{step === 5 ? 'Adicionar Obra' : 'Próximo'} <ChevronRight /></button></div></div></section></>;
-}
-function FinalCommission({ commission, setCommission }: { commission: 'captada' | 'repassada'; setCommission: (value: 'captada' | 'repassada') => void }) { return <div className="final-commission"><section className="commission-type"><h2><Coins /> Tipo de Comissão</h2>{(['captada', 'repassada'] as const).map(type => <button key={type} className={commission === type ? 'selected' : ''} onClick={() => setCommission(type)}><div><b>{type === 'captada' ? 'Obra Captada pelo Vendedor' : 'Obra Repassada'}</b><small>Percentual ainda não configurado</small></div></button>)}</section><section className="finance-summary">{['Valor da Obra', 'Valor do Material', 'Valor da Mão de Obra', 'Outros Custos', 'Lucro Bruto'].map(label => <div key={label}><span>{label}</span><b>—</b></div>)}</section><section className="my-commission"><h2><HandCoins /> Sua Comissão</h2><strong>—</strong><EmptyState>Aguardando valores e regra de comissão.</EmptyState></section></div>; }
-function Sale({ notify }: {
-    notify: (t: string) => void;
-}) { const [step, setStep] = useState(1), labels = ['Cliente', 'Tipo de venda', 'Valores', 'Pagamento', 'Comissão', 'Confirmar']; return <><Head eyebrow="Comercial" title="Nova venda"/><section className="sale-flow panel"><div className="sale-steps">{labels.map((l, i) => <div className={i + 1 <= step ? 'current' : ''} key={l}><i>{i + 1}</i><span>{l}</span></div>)}</div><div className="sale-content">{step === 1 && <><span className="section-label">PASSO 1</span><h2>Para quem é esta venda?</h2><label>Cliente<select><option value="">Nenhum cliente disponível</option></select></label><button className="text-button">+ Cadastrar novo cliente</button></>}{step === 2 && <><span className="section-label">PASSO 2</span><h2>O que será vendido?</h2><div className="sale-types">{['Material', 'Mão de obra', 'Material + mão de obra', 'Outro serviço'].map(x => <button key={x} className={x === 'Material + mão de obra' ? 'selected' : ''}>{x}</button>)}</div></>}{step === 3 && <><span className="section-label">PASSO 3</span><h2>Valores da venda</h2><div className="form-grid"><label>Material<input placeholder="R$ 0,00"/></label><label>Mão de obra<input placeholder="R$ 0,00"/></label><label>Desconto<input placeholder="R$ 0,00"/></label></div></>}{step >= 4 && <><span className="section-label">PASSO {step}</span><h2>{step === 4 ? 'Como o cliente vai pagar?' : step === 5 ? 'Comissão do vendedor' : 'Revise a venda antes de confirmar'}</h2><p className="placeholder-copy">Pagamento e comissão ainda não conectados. A venda não será salva nesta etapa.</p>{step === 6 && <label className="check"><input type="checkbox" defaultChecked/> Esta venda possui uma obra para acompanhamento</label>}</>}<div className="flow-actions"><button disabled={step === 1} onClick={() => setStep(step - 1)}>Voltar</button><button className="primary" onClick={() => step === 6 ? notify('Venda não salva: conexão com o banco ainda não configurada.') : setStep(step + 1)}>{step === 6 ? 'Confirmar venda' : 'Continuar'} <ChevronRight /></button></div></div></section></>; }
-function Finance() { return <><Head eyebrow="Financeiro" title="Visão financeira" action={<button className="period">Este mês ▾</button>}/><div className="metric-grid">{['A receber', 'Vencido', 'Recebido', 'Custos'].map(label => <Metric key={label} label={label} value="—" trend="Sem dados disponíveis"/>)}</div><section className="dashboard-grid"><article className="panel"><span className="section-label">CONTAS A RECEBER</span><h2>Próximos vencimentos</h2><EmptyState>Nenhum recebível disponível.</EmptyState></article><article className="panel"><span className="section-label">DRE SIMPLIFICADA</span><h2>Resultado da PG Pinturas</h2><dl className="dre">{['Receita líquida', '(-) Materiais e mão de obra', '(-) Despesas e comissões', 'Resultado operacional'].map(label => <div key={label}><dt>{label}</dt><dd>—</dd></div>)}</dl></article></section></>; }
-function Commissions({ role }: { role: Role }) { return <><Head eyebrow="Remuneração" title={role === 'ADMINISTRADOR' ? 'Comissões' : 'Minha comissão'}/><div className="metric-grid">{['Comissão prevista', 'Comissão liberada', 'Saldo pendente'].map(label => <Metric key={label} label={label} value="—" trend="Sem dados disponíveis"/>)}</div><section className="panel table-panel"><div className="section-head"><div><span className="section-label">DETALHAMENTO</span><h2>Comissão por venda</h2></div></div><table><thead><tr><th>Venda / Obra</th><th>Recebido</th><th>Base</th><th>Previsto</th><th>Liberado</th></tr></thead><tbody><tr><td colSpan={5}><EmptyState>Nenhuma comissão disponível.</EmptyState></td></tr></tbody></table></section></>; }
-function Sellers() { return <><Head eyebrow="Equipe comercial" title="Resumo dos Vendedores"/><section className="seller-summary-tools panel"><div><button className="selected">Geral</button><button>▾ Filtro</button></div><div className="seller-totals">{['A pagar', 'Pagos', 'Total'].map(label => <Metric key={label} label={label} value="—" trend="Sem dados disponíveis"/>)}</div></section><section className="seller-directory panel"><div className="section-head"><div><span className="section-label">POR VENDEDOR</span><h2>Desempenho individual</h2></div></div><SellerRows /></section></>; }
+

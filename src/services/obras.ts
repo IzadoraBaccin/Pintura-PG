@@ -1,6 +1,7 @@
 import type { ObraFormData } from '../types'
 
-/** Persistência será implementada na API MySQL, com autenticação. */
-export async function salvarObra(_dados: ObraFormData): Promise<void> {
-  throw new Error('Obra não salva: conexão com o banco ainda não configurada.')
+/** Centraliza persistência; futuramente esta função chamará a API. */
+export async function salvarObra(dados: ObraFormData): Promise<void> {
+  const obras = JSON.parse(localStorage.getItem('obras') ?? '[]') as ObraFormData[]
+  localStorage.setItem('obras', JSON.stringify([...obras, dados]))
 }

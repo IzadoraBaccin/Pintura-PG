@@ -1,0 +1,334 @@
+/* 1. Fundo e estrutura da tela */
+
+.login:where([data-screen="login"]) {
+  --wine: #652b4b;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(145deg,#e9e2e7,#f5eff2);
+  padding: 0;
+}
+
+.login:where([data-screen="login"]) section {
+  width: min(100vw,430px);
+  min-height: 100vh;
+  border-radius: 0;
+  box-shadow: none;
+  background: radial-gradient(ellipse at 50% 18%, #fff9fc 0, transparent 48%), linear-gradient(165deg, #f8f1f5, #f0e5ec);
+  padding: 28px 28px 90px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-bottom: 12px solid #65334f;
+}
+
+/* 2. Marca: símbolo, nome e descrição */
+
+:where([data-screen="login"]) .login-brand {
+  align-items: center;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 24px;
+}
+
+:where([data-screen="login"]) .login-developer {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  margin-bottom: 18px;
+  padding: 10px 12px;
+  max-width: 100%;
+}
+
+:where([data-screen="login"]) .login-developer img {
+  display: block;
+  width: 180px;
+  max-width: 100%;
+  height: auto;
+  filter: drop-shadow(0 1px 1px rgb(101 43 75 / 24%)) drop-shadow(1px 4px 3px rgb(151 38 98 / 30%)) drop-shadow(0 7px 8px rgb(151 38 98 / 16%));
+}
+
+:where([data-screen="login"]) .login-brand b {
+  font: 800 18px Manrope;
+  font-size: 26px;
+  letter-spacing: -.035em;
+  color: var(--wine);
+}
+
+:where([data-screen="login"]) .login-brand small {
+  font-size: 11px;
+  color: #796573;
+}
+
+/* 3. Boas-vindas e texto de apresentação */
+
+.login:where([data-screen="login"]) h1 {
+  font: 800 25px Manrope;
+  width: 88%;
+  margin: 0 auto;
+  letter-spacing: -.04em;
+  font-size: 24px;
+  color: var(--wine);
+}
+
+.login:where([data-screen="login"]) p {
+  color: #796d78;
+  line-height: 1.55;
+  margin: 8px 0 23px;
+  font-size: 12px;
+}
+
+.login:where([data-screen="login"]) h1 + p {
+  width: 88%;
+  margin: 8px auto 23px;
+  font-size: 13px;
+}
+
+/* 4. Foto do perfil */
+
+:where([data-screen="login"]) .profile-upload {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin: 4px 0 14px;
+}
+
+:where([data-screen="login"]) .profile-upload .profile-avatar {
+  width: 48px;
+  height: 48px;
+  color: #fff;
+  background: var(--brand);
+}
+
+:where([data-screen="login"]) .profile-upload label {
+  margin: 0!important;
+  flex: 1;
+}
+
+:where([data-screen="login"]) .profile-upload input[type=file] {
+  height: auto!important;
+  border: 0!important;
+  box-shadow: none!important;
+  padding: 0!important;
+  font-size: 10px;
+  background: transparent!important;
+}
+
+/* 5. Campos: nome completo, e-mail e senha */
+
+.login:where([data-screen="login"]) label {
+  display: grid;
+  gap: 6px;
+  width: 88%;
+  margin: 13px auto;
+  font-size: 13px;
+  color: #65485b;
+}
+
+.login:where([data-screen="login"]) input,
+.login:where([data-screen="login"]) select {
+  width: 100%;
+  justify-self: center;
+  height: 41px;
+  border: 1px solid #dbe4dc;
+  border-radius: 9px;
+  padding: 9px;
+  color: #392b37;
+  background: #fff;
+  border-color: #d5c5d0;
+  box-shadow: 0 2px 4px #43243a12;
+}
+
+.login[data-screen="login"] .password-field {
+  position: relative;
+  display: block;
+  min-width: 0;
+}
+
+.login[data-screen="login"] .password-field input {
+  padding-right: 45px;
+}
+
+.login[data-screen="login"] .password-toggle {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: grid;
+  place-items: center;
+  width: 41px;
+  height: 41px;
+  padding: 0;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--wine);
+}
+
+.login[data-screen="login"] .password-toggle svg {
+  width: 19px;
+  height: 19px;
+}
+
+.login[data-screen="login"] .password-toggle:focus-visible {
+  outline: 2px solid #99416e;
+  outline-offset: 2px;
+}
+
+/* 6. Seleção de perfil: administrador ou vendedor */
+
+:where([data-screen="login"]) .role-picker {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-radius: 7px;
+  padding: 3px;
+  margin: 20px 0;
+  background: #eddae5;
+}
+
+:where([data-screen="login"]) .role-picker button {
+  border: 0;
+  background: transparent;
+  padding: 8px;
+  border-radius: 5px;
+  color: #688074;
+  font-size: 12px;
+}
+
+:where([data-screen="login"]) .role-picker .selected {
+  background: white;
+  box-shadow: 0 1px 4px #123a2220;
+  font-weight: 700;
+  color: var(--wine);
+}
+
+/* 7. Botão de entrada e ícone */
+
+:where([data-screen="login"]) .primary {
+  border: 0!important;
+  background: linear-gradient(135deg, #99416e, #773657)!important;
+  color: #fff!important;
+  border-radius: 8px!important;
+  padding: 10px 14px!important;
+  font-size: 13px!important;
+  font-weight: 700!important;
+  box-shadow: 0 4px 10px #77365728;
+}
+
+.login[data-screen="login"] .primary.login-button {
+  display: flex;
+  width: 88%;
+  max-width: 88%;
+  justify-self: center;
+  align-items: center;
+  justify-content: center;
+  margin: 18px auto 0;
+  background: #6e0e0e;
+}
+
+:where([data-screen="login"]) .primary svg {
+  width: 17px;
+}
+
+:where([data-screen="login"]) .login-role-choice {
+  width: 88%;
+  margin: 18px auto 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+:where([data-screen="login"]) .login-role-choice legend {
+  padding: 0;
+  color: var(--wine);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+:where([data-screen="login"]) .login-account-actions {
+  display: flex;
+  width: 100%;
+  gap: 10px;
+  margin: 12px auto 0;
+}
+
+.login[data-screen="login"] form > .login-account-actions {
+  width: 88%;
+}
+
+:where([data-screen="login"]) .login-signup-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  min-width: 0;
+  min-height: 42px;
+  margin-top: 0;
+  padding: 10px 14px;
+  border: 1px solid #ae819b;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--wine);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+
+:where([data-screen="login"]) .login-signup-button:hover:not(:disabled) {
+  background: #eddae5;
+  border-color: var(--wine);
+}
+
+:where([data-screen="login"]) .login-signup-button:focus-visible {
+  outline: 2px solid var(--wine);
+  outline-offset: 3px;
+}
+
+:where([data-screen="login"]) .login-create-button {
+  background: #65334f;
+  border-color: #65334f;
+  color: #fff5fa;
+}
+
+:where([data-screen="login"]) .login-create-button:hover:not(:disabled) {
+  background: #51283f;
+  border-color: #51283f;
+}
+
+:where([data-screen="login"]) .login-signup-button:disabled {
+  opacity: .55;
+  cursor: wait;
+}
+
+/* 8. Nota demonstrativa no rodapé */
+
+:where([data-screen="login"]) .demo-note {
+  display: block;
+  text-align: center;
+  margin-top: 16px;
+  color: #849389;
+  font-size: 9px;
+}
+
+/* 9. Ajustes para telas maiores */
+
+@media(min-width:431px) {
+  .login:where([data-screen="login"]) {
+    min-height:100vh
+  }
+  .login:where([data-screen="login"]) section {
+    min-height:760px
+  }
+}
+
+:where([data-screen="login"]) input:focus-visible {
+  outline: 2px solid #99416e;
+  outline-offset: 2px;
+}
+
+:where([data-screen="login"]) .primary:hover:not(:disabled) {
+  background: linear-gradient(135deg, #87375f, #652b4b)!important;
+}

@@ -16,5 +16,5 @@ export const emptyObra: ObraFormData = {
   obra: { nome: '', cep: '', cidade: '', rua: '', bairro: '', dataInicio: '', previsaoTermino: '', status: '' },
   financeiro: { valorObra: '', valorMaterial: '', valorMaoDeObra: '', outrosCustos: '' },
   responsaveis: { vendedor: '', pintor: '', observacoes: '' },
-  comissao: { tipo: '', percentual: '' },
+  comissao: { tipo: '', percentual: '35' },
 }

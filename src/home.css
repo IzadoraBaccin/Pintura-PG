@@ -1,0 +1,1270 @@
+/* Estilos exclusivos da tela home. Seletores limitados por data-screen. */
+
+:where([data-screen="home"]) .page-head {
+  display:flex;
+  align-items:end;
+  justify-content:space-between;
+  margin-bottom:27px
+}
+:where([data-screen="home"]) .page-head>div>span,
+:where([data-screen="home"]) .section-label {
+  font-size:11px;
+  letter-spacing:.1em;
+  font-weight:800;
+  color:#7b8b80
+}
+:where([data-screen="home"]) .page-head h1 {
+  font:800 30px Manrope;
+  margin:4px 0 0;
+  color:#183526;
+  letter-spacing:-.04em
+}
+:where([data-screen="home"]) .page-head button,
+:where([data-screen="home"]) .section-head button {
+  border:1px solid #dbe4dc;
+  background:#fff;
+  border-radius:7px;
+  color:#405a4a;
+  font-size:13px;
+  padding:9px 12px;
+  display:flex;
+  align-items:center;
+  gap:5px
+}
+:where([data-screen="home"]) .primary {
+  border:0!important;
+  background:#e86523!important;
+  color:#fff!important;
+  border-radius:8px!important;
+  padding:10px 14px!important;
+  font-size:13px!important;
+  font-weight:700!important;
+  box-shadow:0 4px 10px #d4552025
+}
+:where([data-screen="home"]) .primary svg {
+  width:17px
+}
+:where([data-screen="home"]) .attention {
+  background:#fff7f1;
+  border:1px solid #f7dfd0;
+  border-radius:12px;
+  padding:20px;
+  margin-bottom:29px
+}
+:where([data-screen="home"]) .attention h2,
+:where([data-screen="home"]) .section-head h2,
+:where([data-screen="home"]) .panel h2 {
+  font:700 18px Manrope;
+  color:#213a2c;
+  margin:4px 0 0;
+  letter-spacing:-.02em
+}
+:where([data-screen="home"]) .attention-grid {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:12px;
+  margin-top:16px
+}
+:where([data-screen="home"]) .alert {
+  background:#fff;
+  border:1px solid #eee4dd;
+  border-radius:8px;
+  text-align:left;
+  padding:12px;
+  display:flex;
+  align-items:center;
+  gap:9px;
+  color:#263c2f
+}
+:where([data-screen="home"]) .alert>i {
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  align-self:flex-start;
+  margin-top:5px
+}
+:where([data-screen="home"]) .alert.danger>i {
+  background:#da4a42
+}
+:where([data-screen="home"]) .alert.warn>i {
+  background:#e9a829
+}
+:where([data-screen="home"]) .alert div {
+  display:grid;
+  gap:3px;
+  min-width:0
+}
+:where([data-screen="home"]) .alert b {
+  font-size:12px
+}
+:where([data-screen="home"]) .alert span {
+  font-size:11px;
+  color:#758378
+}
+:where([data-screen="home"]) .alert svg {
+  width:16px;
+  margin-left:auto;
+  color:#99a79d
+}
+:where([data-screen="home"]) .section-head {
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  margin-bottom:15px
+}
+:where([data-screen="home"]) .section-head button {
+  border:0;
+  background:transparent;
+  color:#d65d20;
+  padding:0
+}
+:where([data-screen="home"]) .section-head button svg,
+:where([data-screen="home"]) .text-button svg {
+  width:15px
+}
+:where([data-screen="home"]) .metric-grid {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:14px;
+  margin-bottom:26px
+}
+:where([data-screen="home"]) .metric {
+  background:white;
+  border:1px solid #e3e9e3;
+  border-radius:10px;
+  padding:17px;
+  min-height:116px;
+  display:grid;
+  align-content:start;
+  gap:7px
+}
+:where([data-screen="home"]) .metric span {
+  font-size:12px;
+  color:#718278
+}
+:where([data-screen="home"]) .metric strong {
+  font:700 21px Manrope;
+  color:#213a2c;
+  letter-spacing:-.04em
+}
+:where([data-screen="home"]) .metric small {
+  font-size:11px;
+  color:#668474
+}
+:where([data-screen="home"]) .metric.positive {
+  border-bottom:3px solid #52a070
+}
+:where([data-screen="home"]) .metric.negative {
+  border-bottom:3px solid #dd6357
+}
+:where([data-screen="home"]) .dashboard-grid {
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  gap:16px;
+  margin-bottom:26px
+}
+:where([data-screen="home"]) .panel {
+  background:#fff;
+  border:1px solid #e3e9e3;
+  border-radius:11px;
+  padding:20px
+}
+:where([data-screen="home"]) .goal h2 {
+  font-size:25px;
+  margin:7px 0 19px
+}
+:where([data-screen="home"]) .goal h2 small {
+  font:500 13px 'DM Sans';
+  color:#79897e
+}
+:where([data-screen="home"]) .progress {
+  height:8px;
+  background:#e9eeea;
+  border-radius:99px;
+  overflow:hidden
+}
+:where([data-screen="home"]) .progress i {
+  height:100%;
+  display:block;
+  background:#e56a2a;
+  border-radius:99px
+}
+:where([data-screen="home"]) .goal>div:not(.progress) {
+  display:flex;
+  justify-content:space-between;
+  font-size:12px;
+  margin-top:8px;
+  color:#738277
+}
+:where([data-screen="home"]) .goal>div b {
+  color:#e26322
+}
+:where([data-screen="home"]) .goal p {
+  border-top:1px solid #edf0ed;
+  padding-top:13px;
+  margin:17px 0 0;
+  font-size:13px;
+  color:#678070;
+  display:flex;
+  align-items:center;
+  gap:5px
+}
+:where([data-screen="home"]) .goal p svg {
+  width:16px;
+  color:#2e9a65
+}
+:where([data-screen="home"]) .goal p b {
+  color:#244a36
+}
+:where([data-screen="home"]) .seller-rows {
+  display:grid
+}
+:where([data-screen="home"]) .seller-row {
+  display:grid;
+  grid-template-columns:30px 34px 1.5fr 1fr 1fr 1fr;
+  align-items:center;
+  gap:11px;
+  padding:14px 0;
+  border-bottom:1px solid #edf1ed
+}
+:where([data-screen="home"]) .seller-row:last-child {
+  border:0
+}
+:where([data-screen="home"]) .rank {
+  font-size:12px;
+  color:#8c9b91
+}
+:where([data-screen="home"]) .seller-row small {
+  color:#819087;
+  font-size:11px;
+  display:block
+}
+:where([data-screen="home"]) .seller-row b {
+  font-size:12px;
+  color:#283f31
+}
+:where([data-screen="home"]) .seller-name small i {
+  display:inline-block;
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  margin-right:4px
+}
+:where([data-screen="home"]) .seller-name .ok {
+  background:#4bab71
+}
+:where([data-screen="home"]) .seller-name .warn {
+  background:#dfa530
+}
+:where([data-screen="home"]) .seller-name .danger {
+  background:#db5951
+}
+:where([data-screen="home"]) .table-progress {
+  display:grid;
+  grid-template-columns:auto 1fr auto;
+  align-items:center;
+  gap:5px
+}
+:where([data-screen="home"]) .table-progress .progress {
+  height:5px
+}
+:where([data-screen="home"]) .table-progress .progress i {
+  background:#397b61
+}
+:where([data-screen="home"]) .task {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  border-top:1px solid #edf0ed;
+  padding:13px 0
+}
+:where([data-screen="home"]) .task:first-of-type {
+  margin-top:12px
+}
+:where([data-screen="home"]) .task-icon {
+  width:34px;
+  height:34px;
+  background:#eff6f1;
+  color:#418162;
+  border-radius:7px;
+  display:grid;
+  place-items:center
+}
+:where([data-screen="home"]) .task-icon svg {
+  width:17px
+}
+:where([data-screen="home"]) .task div:nth-child(2) {
+  display:grid;
+  gap:3px
+}
+:where([data-screen="home"]) .task b {
+  font-size:13px
+}
+:where([data-screen="home"]) .task small,
+:where([data-screen="home"]) .mini-work small {
+  font-size:11px;
+  color:#77877d
+}
+:where([data-screen="home"]) .task button {
+  margin-left:auto;
+  border:1px solid #d8e4da;
+  background:#fff;
+  color:#397b61;
+  border-radius:6px;
+  padding:6px 9px;
+  font-size:11px
+}
+:where([data-screen="home"]) .mini-work {
+  display:flex;
+  justify-content:space-between;
+  border-top:1px solid #edf0ed;
+  padding:12px 0
+}
+:where([data-screen="home"]) .mini-work>div {
+  display:grid;
+  gap:3px
+}
+:where([data-screen="home"]) .mini-work b {
+  font-size:12px
+}
+:where([data-screen="home"]) .text-button {
+  border:0;
+  background:transparent;
+  color:#d65d20;
+  font-weight:700;
+  font-size:12px;
+  display:flex;
+  align-items:center;
+  padding:8px 0
+}
+@media(max-width:900px) {
+  :where([data-screen="home"]) .attention-grid {
+    grid-template-columns:1fr 1fr
+  }
+  :where([data-screen="home"]) .metric-grid {
+    grid-template-columns:1fr 1fr
+  }
+  :where([data-screen="home"]) .dashboard-grid {
+    grid-template-columns:1fr
+  }
+  :where([data-screen="home"]) .seller-row {
+    grid-template-columns:25px 32px 1fr 1fr
+  }
+  :where([data-screen="home"]) .seller-row>div:nth-of-type(3),
+:where([data-screen="home"]) .seller-row>div:nth-of-type(4) {
+    display:none
+  }
+  :where([data-screen="home"]) .table-progress {
+    display:none
+  }
+}
+@media(max-width:560px) {
+  :where([data-screen="home"]) .page-head h1 {
+    font-size:25px
+  }
+  :where([data-screen="home"]) .attention-grid,
+:where([data-screen="home"]) .metric-grid {
+    grid-template-columns:1fr
+  }
+  :where([data-screen="home"]) .attention {
+    padding:16px
+  }
+  :where([data-screen="home"]) .seller-row {
+    grid-template-columns:25px 32px 1fr auto
+  }
+  :where([data-screen="home"]) .seller-row>div:nth-of-type(2) {
+    display:none
+  }
+  :where([data-screen="home"]) .seller-row>div:nth-of-type(3) {
+    display:grid
+  }
+  :where([data-screen="home"]) .seller-row>div:nth-of-type(4) {
+    display:none
+  }
+  :where([data-screen="home"]) .seller-row .table-progress {
+    display:none
+  }
+  :where([data-screen="home"]) .page-head {
+    align-items:start;
+    gap:10px
+  }
+  :where([data-screen="home"]) .page-head .primary {
+    padding:9px 10px!important;
+    font-size:11px!important
+  }
+  :where([data-screen="home"]) .seller-main {
+    display:block
+  }
+  :where([data-screen="home"]) .seller-main .panel {
+    margin-bottom:14px
+  }
+}
+:where([data-screen="home"]) .page-head {
+  margin:-4px -12px 16px;
+  padding:12px 17px;
+  background:#fff;
+  align-items:center;
+  border-bottom:1px solid var(--line)
+}
+:where([data-screen="home"]) .page-head>div>span {
+  display:none
+}
+:where([data-screen="home"]) .page-head h1 {
+  font:700 16px Manrope;
+  color:var(--ink);
+  letter-spacing:0
+}
+:where([data-screen="home"]) .page-head .period {
+  font-size:10px;
+  padding:6px 7px
+}
+:where([data-screen="home"]) .page-head .primary {
+  font-size:0!important;
+  width:32px;
+  height:32px;
+  padding:0!important;
+  border-radius:50%!important;
+  box-shadow:0 1px 4px #0004!important
+}
+:where([data-screen="home"]) .page-head .primary svg {
+  width:18px
+}
+:where([data-screen="home"]) .section-label {
+  font-size:9px;
+  color:#967b76;
+  letter-spacing:.06em
+}
+:where([data-screen="home"]) .attention {
+  background:#fff;
+  border:0;
+  border-radius:5px;
+  padding:12px;
+  box-shadow:0 2px 3px #0003;
+  margin-bottom:13px
+}
+:where([data-screen="home"]) .attention h2,
+:where([data-screen="home"]) .section-head h2,
+:where([data-screen="home"]) .panel h2 {
+  font-size:15px;
+  color:var(--ink);
+  margin-top:2px
+}
+:where([data-screen="home"]) .attention-grid {
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+  margin-top:10px
+}
+:where([data-screen="home"]) .alert {
+  border:1px solid #ead9d4;
+  border-radius:6px;
+  padding:9px;
+  min-height:66px
+}
+:where([data-screen="home"]) .alert b {
+  font-size:10px;
+  color:var(--ink)
+}
+:where([data-screen="home"]) .alert span {
+  font-size:9px
+}
+:where([data-screen="home"]) .alert svg {
+  display:none
+}
+:where([data-screen="home"]) .section-head {
+  margin:3px 2px 9px
+}
+:where([data-screen="home"]) .section-head button {
+  font-size:10px;
+  color:var(--brand)
+}
+:where([data-screen="home"]) .metric-grid {
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+  margin-bottom:13px
+}
+:where([data-screen="home"]) .metric {
+  min-height:75px;
+  padding:10px;
+  border:0;
+  border-radius:5px;
+  box-shadow:0 2px 3px #0003;
+  gap:3px
+}
+:where([data-screen="home"]) .metric span {
+  font-size:9px;
+  color:#7d6360
+}
+:where([data-screen="home"]) .metric strong {
+  font-size:14px;
+  color:var(--ink)
+}
+:where([data-screen="home"]) .metric small {
+  font-size:8px
+}
+:where([data-screen="home"]) .dashboard-grid {
+  grid-template-columns:1fr;
+  gap:11px;
+  margin-bottom:13px
+}
+:where([data-screen="home"]) .panel {
+  border:0;
+  border-radius:5px;
+  padding:13px;
+  box-shadow:0 2px 3px #0003
+}
+:where([data-screen="home"]) .goal h2 {
+  font-size:20px;
+  margin:5px 0 10px
+}
+:where([data-screen="home"]) .goal h2 small {
+  font-size:10px
+}
+:where([data-screen="home"]) .goal>div:not(.progress),
+:where([data-screen="home"]) .goal p {
+  font-size:10px
+}
+:where([data-screen="home"]) .progress {
+  height:6px
+}
+:where([data-screen="home"]) .progress i {
+  background:var(--brand)
+}
+:where([data-screen="home"]) .sellers-panel {
+  padding:12px
+}
+:where([data-screen="home"]) .seller-row {
+  grid-template-columns:22px 29px 1fr 1fr;
+  gap:6px;
+  padding:9px 0
+}
+:where([data-screen="home"]) .seller-row>div:nth-of-type(3),
+:where([data-screen="home"]) .seller-row>div:nth-of-type(4),
+:where([data-screen="home"]) .table-progress {
+  display:none
+}
+:where([data-screen="home"]) .seller-row b {
+  font-size:10px
+}
+:where([data-screen="home"]) .seller-row small {
+  font-size:8px
+}
+:where([data-screen="home"]) .rank {
+  font-size:9px
+}
+:where([data-screen="home"]) .task {
+  padding:9px 0
+}
+:where([data-screen="home"]) .task b {
+  font-size:11px
+}
+:where([data-screen="home"]) .task small,
+:where([data-screen="home"]) .mini-work small {
+  font-size:9px
+}
+:where([data-screen="home"]) .task button {
+  font-size:9px;
+  padding:5px 7px;
+  color:var(--brand)
+}
+:where([data-screen="home"]) .welcome {
+  min-height:72px;
+  background:#ece7e7;
+  margin:-17px -12px 15px;
+  padding:10px 15px;
+  display:flex;
+  align-items:center;
+  gap:11px;
+  border-bottom:1px solid #ded4d2
+}
+:where([data-screen="home"]) .welcome .profile-avatar {
+  width:49px;
+  height:49px;
+  font-size:13px;
+  background:#d8c6bf;
+  color:#741012;
+  border:2px solid #fff;
+  box-shadow:0 1px 3px #0003
+}
+:where([data-screen="home"]) .welcome>div {
+  display:grid;
+  gap:5px
+}
+:where([data-screen="home"]) .welcome p {
+  margin:0;
+  font-size:15px;
+  color:#59413e
+}
+:where([data-screen="home"]) .welcome p b {
+  color:#2d1c1a
+}
+:where([data-screen="home"]) .welcome span {
+  justify-self:start;
+  font-size:10px;
+  font-weight:700;
+  color:#71321b;
+  background:#f3bd99;
+  border-radius:3px;
+  padding:4px 7px
+}
+:where([data-screen="home"]) .welcome-period {
+  margin-left:auto;
+  align-self:flex-start;
+  border:1px solid #bd997f;
+  background:#fffaf7;
+  color:#6b211b;
+  border-radius:5px;
+  padding:5px 7px;
+  font-size:9px;
+  font-weight:700
+}
+:where([data-screen="home"]) .welcome+.page-head .period {
+  display:none
+}
+:where([data-screen="home"]) .attention>div:first-child {
+  display:none
+}
+:where([data-screen="home"]) .attention {
+  padding:10px;
+  margin-top:0
+}
+:where([data-screen="home"]) .attention-grid {
+  margin-top:0
+}
+:where([data-screen="home"]) .welcome {
+  min-height:72px;
+  background:#ece7e7;
+  margin:-17px -12px 15px;
+  padding:10px 15px;
+  display:flex;
+  align-items:center;
+  gap:11px;
+  border-bottom:1px solid #ded4d2
+}
+:where([data-screen="home"]) .welcome .profile-avatar {
+  width:49px;
+  height:49px;
+  font-size:13px;
+  background:#d8c6bf;
+  color:#741012;
+  border:2px solid #fff;
+  box-shadow:0 1px 3px #0003
+}
+:where([data-screen="home"]) .welcome>div {
+  display:grid;
+  gap:5px
+}
+:where([data-screen="home"]) .welcome p {
+  margin:0;
+  font-size:15px;
+  color:#59413e
+}
+:where([data-screen="home"]) .welcome p b {
+  color:#2d1c1a
+}
+:where([data-screen="home"]) .welcome span {
+  justify-self:start;
+  font-size:10px;
+  font-weight:700;
+  color:#71321b;
+  background:#f3bd99;
+  border-radius:3px;
+  padding:4px 7px
+}
+:where([data-screen="home"]) .welcome-period {
+  margin-left:auto;
+  align-self:flex-start;
+  border:1px solid #bd997f;
+  background:#fffaf7;
+  color:#6b211b;
+  border-radius:5px;
+  padding:5px 7px;
+  font-size:9px;
+  font-weight:700
+}
+:where([data-screen="home"]) .welcome+.page-head .period {
+  display:none
+}
+:where([data-screen="home"]) .attention>div:first-child {
+  display:none
+}
+:where([data-screen="home"]) .attention {
+  padding:10px;
+  margin-top:0
+}
+:where([data-screen="home"]) .attention-grid {
+  margin-top:0
+}
+:where([data-screen="home"]) .welcome {
+  min-height:72px;
+  background:#ece7e7;
+  margin:-17px -12px 15px;
+  padding:10px 15px;
+  display:flex;
+  align-items:center;
+  gap:11px;
+  border-bottom:1px solid #ded4d2
+}
+:where([data-screen="home"]) .welcome .profile-avatar {
+  width:49px;
+  height:49px;
+  font-size:13px;
+  background:#d8c6bf;
+  color:#741012;
+  border:2px solid #fff;
+  box-shadow:0 1px 3px #0003
+}
+:where([data-screen="home"]) .welcome>div {
+  display:grid;
+  gap:5px
+}
+:where([data-screen="home"]) .welcome p {
+  margin:0;
+  font-size:15px;
+  color:#59413e
+}
+:where([data-screen="home"]) .welcome p b {
+  color:#2d1c1a
+}
+:where([data-screen="home"]) .welcome span {
+  justify-self:start;
+  font-size:10px;
+  font-weight:700;
+  color:#71321b;
+  background:#f3bd99;
+  border-radius:3px;
+  padding:4px 7px
+}
+:where([data-screen="home"]) .welcome-period {
+  margin-left:auto;
+  align-self:flex-start;
+  border:1px solid #bd997f;
+  background:#fffaf7;
+  color:#6b211b;
+  border-radius:5px;
+  padding:5px 7px;
+  font-size:9px;
+  font-weight:700
+}
+:where([data-screen="home"]) .welcome+.page-head .period {
+  display:none
+}
+:where([data-screen="home"]) .attention>div:first-child {
+  display:none
+}
+:where([data-screen="home"]) .attention {
+  padding:10px;
+  margin-top:0
+}
+:where([data-screen="home"]) .attention-grid {
+  margin-top:0
+}
+main:where([data-screen="home"]):has(.attention) {
+  display:flex;
+  flex-direction:column
+}
+main:where([data-screen="home"]):has(.attention)>.welcome {
+  order:-2
+}
+main:where([data-screen="home"]):has(.attention)>.page-head {
+  order:-1
+}
+main:where([data-screen="home"]):has(.attention)>.attention {
+  order:1
+}
+main:where([data-screen="home"]):has(.attention)>.dashboard-grid {
+  order:2
+}
+main:where([data-screen="home"]):has(.attention)>.sellers-panel {
+  order:3
+}
+:where([data-screen="home"]) .metric-grid {
+  background:#fff;
+  border-radius:6px;
+  padding:11px;
+  box-shadow:0 2px 3px #0003;
+  margin-bottom:14px
+}
+:where([data-screen="home"]) .metric-grid .metric {
+  box-shadow:none;
+  border:1px solid #eadfdb
+}
+:where([data-screen="home"]) .metric-grid .metric.positive {
+  border-bottom:3px solid #52a070
+}
+:where([data-screen="home"]) .metric-grid .metric.negative {
+  border-bottom:3px solid #dd6357
+}
+main:where([data-screen="home"]):has(.attention)>section:has(.metric-grid) {
+  background:#fff;
+  border-radius:6px;
+  padding:12px;
+  box-shadow:0 2px 3px #0003;
+  margin-bottom:14px
+}
+main:where([data-screen="home"]):has(.attention)>section:has(.metric-grid)>.section-head {
+  margin:0 0 10px
+}
+main:where([data-screen="home"]):has(.attention)>section:has(.metric-grid)>.metric-grid {
+  background:transparent;
+  box-shadow:none;
+  padding:0;
+  margin:0
+}
+:where([data-screen="home"]) .dashboard-grid>.panel {
+  border:1px solid #e7dbd7
+}
+:where([data-screen="home"]) .pending-payments {
+  grid-column:1/-1;
+  background:#fff;
+  border:1px solid #d7c9c5;
+  border-radius:5px;
+  box-shadow:0 2px 4px #0004;
+  overflow:hidden
+}
+:where([data-screen="home"]) .pending-payments header {
+  height:33px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 10px;
+  border-bottom:1px solid #eee5e2;
+  color:#741012
+}
+:where([data-screen="home"]) .pending-payments header span {
+  display:flex;
+  align-items:center;
+  gap:5px;
+  font-size:10px;
+  font-weight:800
+}
+:where([data-screen="home"]) .pending-payments header svg {
+  width:15px
+}
+:where([data-screen="home"]) .pending-payments header button {
+  border:0;
+  background:transparent;
+  color:#ef5900;
+  font-size:8px;
+  font-weight:700
+}
+:where([data-screen="home"]) .payment-row {
+  width:100%;
+  border:0;
+  border-bottom:1px solid #eee7e5;
+  background:#fff;
+  display:flex;
+  align-items:center;
+  text-align:left;
+  padding:7px 9px;
+  gap:8px
+}
+:where([data-screen="home"]) .payment-row:last-child {
+  border-bottom:0
+}
+:where([data-screen="home"]) .payment-row>i {
+  display:grid;
+  place-items:center;
+  width:24px;
+  height:24px;
+  border-radius:50%;
+  font-style:normal
+}
+:where([data-screen="home"]) .payment-row>i svg {
+  width:13px
+}
+:where([data-screen="home"]) .payment-row.urgent>i {
+  background:#f8d4d2;
+  color:#d94a42
+}
+:where([data-screen="home"]) .payment-row.soon>i {
+  background:#fbe1be;
+  color:#e38a1c
+}
+:where([data-screen="home"]) .payment-row.normal>i {
+  background:#d9eaff;
+  color:#4b91d2
+}
+:where([data-screen="home"]) .payment-row>div:nth-child(2) {
+  display:grid;
+  gap:1px;
+  min-width:0
+}
+:where([data-screen="home"]) .payment-row b {
+  font-size:9px;
+  color:#5e231e
+}
+:where([data-screen="home"]) .payment-row small,
+:where([data-screen="home"]) .payment-row em {
+  font-size:7px;
+  color:#967a75;
+  font-style:normal
+}
+:where([data-screen="home"]) .payment-row em {
+  color:#e76a20
+}
+:where([data-screen="home"]) .payment-value {
+  margin-left:auto;
+  display:grid;
+  text-align:right;
+  gap:2px
+}
+:where([data-screen="home"]) .payment-value strong {
+  font-size:10px
+}
+:where([data-screen="home"]) .payment-row.urgent .payment-value strong,
+:where([data-screen="home"]) .payment-row.urgent .payment-value small {
+  color:#e13b31
+}
+:where([data-screen="home"]) .payment-row.soon .payment-value strong,
+:where([data-screen="home"]) .payment-row.soon .payment-value small {
+  color:#e77e12
+}
+:where([data-screen="home"]) .payment-row.normal .payment-value strong,
+:where([data-screen="home"]) .payment-row.normal .payment-value small {
+  color:#397ec4
+}
+:where([data-screen="home"]) .project-sheet {
+  position:fixed;
+  z-index:40;
+  inset:0;
+  background:#0008;
+  display:grid;
+  place-items:end center;
+  padding:0
+}
+:where([data-screen="home"]) .sheet-card {
+  width:min(100%,430px);
+  max-height:85vh;
+  overflow:auto;
+  background:#f1ebea;
+  border-radius:14px 14px 0 0;
+  padding:15px
+}
+:where([data-screen="home"]) .sheet-card>header {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  color:#741012
+}
+:where([data-screen="home"]) .sheet-card>header button {
+  border:0;
+  background:transparent;
+  color:#741012
+}
+:where([data-screen="home"]) .sheet-card>header svg {
+  width:20px
+}
+:where([data-screen="home"]) .sheet-card h2 {
+  font:700 19px Manrope;
+  color:#5b1717;
+  margin:20px 0 5px
+}
+:where([data-screen="home"]) .pending-badge {
+  display:inline-block;
+  background:#f4c197;
+  color:#7a2a14;
+  font-size:9px;
+  font-weight:700;
+  border-radius:4px;
+  padding:4px 6px
+}
+:where([data-screen="home"]) .sheet-block {
+  background:#fff;
+  border-radius:6px;
+  padding:11px;
+  margin-top:11px;
+  box-shadow:0 1px 3px #0002;
+  font-size:11px
+}
+:where([data-screen="home"]) .sheet-block>b {
+  color:#741012
+}
+:where([data-screen="home"]) .sheet-block p {
+  margin:7px 0;
+  color:#6f5b57
+}
+:where([data-screen="home"]) .sheet-block strong {
+  color:#d64033;
+  font-size:14px
+}
+:where([data-screen="home"]) .sheet-card>.primary {
+  margin:17px auto 0;
+  display:flex
+}
+:where([data-screen="home"]) .attention:has(.pending-payments) {
+  background:transparent;
+  box-shadow:none;
+  border:0;
+  padding:0;
+  margin:0 0 13px
+}
+:where([data-screen="home"]) .attention:has(.pending-payments) .attention-grid {
+  gap:8px
+}
+:where([data-screen="home"]) .attention:has(.pending-payments) .pending-payments {
+  margin:0
+}
+:where([data-screen="home"]) .attention:has(.pending-payments) .attention-grid {
+  background:#fff;
+  border:1px solid #d7c9c5;
+  border-radius:6px;
+  box-shadow:0 2px 4px #0003;
+  padding:8px
+}
+:where([data-screen="home"]) .attention:has(.pending-payments) .pending-payments {
+  margin:-9px -9px 5px;
+  box-shadow:0 2px 4px #0004
+}
+:where([data-screen="home"]) .attention:has(.pending-payments) .alert {
+  box-shadow:none;
+  background:#fff
+}
+main:where([data-screen="home"])>section,
+main:where([data-screen="home"])>.metric-grid {
+  margin-bottom:var(--frame-gap)!important
+}
+:where([data-screen="home"]) .metric-grid,
+:where([data-screen="home"]) .dashboard-grid {
+  gap:12px
+}
+:where([data-screen="home"]) .page-head {
+  margin-bottom:var(--frame-gap)
+}
+:where([data-screen="home"]) .attention:has(.pending-payments) {
+  margin-bottom:var(--frame-gap)!important
+}
+:where([data-screen="home"]) .goal .section-label {
+  font-size:11px
+}
+:where([data-screen="home"]) .goal h2 {
+  font-size:23px!important;
+  margin:8px 0 13px
+}
+:where([data-screen="home"]) .goal h2 small {
+  font-size:12px
+}
+:where([data-screen="home"]) .goal>div:not(.progress) {
+  font-size:12px
+}
+:where([data-screen="home"]) .goal p {
+  font-size:12px;
+  line-height:1.45
+}
+:where([data-screen="home"]) .goal p svg {
+  width:18px;
+  height:18px
+}
+main:where([data-screen="home"]):has(.attention)>section:has(.metric-grid) .section-head h2 {
+  display:flex;
+  align-items:center;
+  gap:7px
+}
+main:where([data-screen="home"]):has(.attention)>section:has(.metric-grid) .section-head h2::before {
+  content:'$';
+  display:grid;
+  place-items:center;
+  width:25px;
+  height:25px;
+  border-radius:50%;
+  background:#f1ddd4;
+  color:#741012;
+  font:800 17px Manrope
+}
+:where([data-screen="home"]) .pending-payments header span {
+  font-size:12px
+}
+:where([data-screen="home"]) .pending-payments header button {
+  font-size:9px
+}
+:where([data-screen="home"]) .payment-row {
+  padding:9px
+}
+:where([data-screen="home"]) .payment-row>i {
+  width:28px;
+  height:28px
+}
+:where([data-screen="home"]) .payment-row>i svg {
+  width:15px
+}
+:where([data-screen="home"]) .payment-row b {
+  font-size:11px
+}
+:where([data-screen="home"]) .payment-row small,
+:where([data-screen="home"]) .payment-row em {
+  font-size:9px
+}
+:where([data-screen="home"]) .payment-value strong {
+  font-size:12px
+}
+:where([data-screen="home"]) .payment-value {
+  gap:3px
+}
+:where([data-screen="home"]) .pending-payments header {
+  height:38px
+}
+:where([data-screen="home"]) .pending-payments header span {
+  font-size:13px
+}
+:where([data-screen="home"]) .pending-payments header button {
+  font-size:10px
+}
+:where([data-screen="home"]) .payment-row {
+  padding:11px 10px
+}
+:where([data-screen="home"]) .payment-row>i {
+  width:31px;
+  height:31px
+}
+:where([data-screen="home"]) .payment-row>i svg {
+  width:17px
+}
+:where([data-screen="home"]) .payment-row b {
+  font-size:12px
+}
+:where([data-screen="home"]) .payment-row small,
+:where([data-screen="home"]) .payment-row em {
+  font-size:10px
+}
+:where([data-screen="home"]) .payment-value strong {
+  font-size:13px
+}
+:where([data-screen="home"]) .payment-value {
+  gap:4px
+}
+:where([data-screen="home"]) .attention h2,
+:where([data-screen="home"]) .section-head h2,
+:where([data-screen="home"]) .panel h2,
+:where([data-screen="home"]) .sheet-card h2 {
+  font-size:16px!important;
+  line-height:1.2
+}
+:where([data-screen="home"]) .pending-payments header span {
+  font-size:16px;
+  line-height:1.2
+}
+:where([data-screen="home"]) .sellers-panel .section-head h2::after {
+  content:'Todos os vendedores';
+  margin-left:auto;
+  color:#92716a;
+  font-size:10px;
+  font-weight:600;
+}
+:where([data-screen="home"]) .sellers-panel .seller-row {
+  grid-template-columns:28px 32px minmax(0,1fr) auto;
+  align-items:center;
+  padding:12px 0;
+}
+:where([data-screen="home"]) .sellers-panel .seller-name {
+  display:grid!important;
+  gap:3px;
+  min-width:0;
+}
+:where([data-screen="home"]) .sellers-panel .seller-name b {
+  color:#5f1718;
+  font-size:13px;
+  line-height:1.2;
+}
+:where([data-screen="home"]) .sellers-panel .seller-name small {
+  font-size:10px;
+  line-height:1.2;
+}
+:where([data-screen="home"]) .sellers-panel .rank {
+  font-size:11px
+}
+:where([data-screen="home"]) .sellers-panel .avatar.small {
+  width:30px;
+  height:30px;
+  font-size:9px
+}
+:where([data-screen="home"]) .financial-chart-description {
+  margin: 8px 0 0;
+  color: #7d6360;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+:where([data-screen="home"]) .financial-donut {
+  display: block;
+  width: min(100%, 260px);
+  height: auto;
+  margin: 8px auto;
+}
+
+:where([data-screen="home"]) .financial-donut text {
+  text-anchor: middle;
+  dominant-baseline: middle;
+  font-family: 'DM Sans', Arial, sans-serif;
+}
+
+:where([data-screen="home"]) .financial-donut-percentage {
+  font-size: 11px;
+  font-weight: 800;
+  fill: #241524;
+}
+
+:where([data-screen="home"]) .financial-donut-caption {
+  font-size: 9px;
+  fill: #7d6360;
+}
+
+:where([data-screen="home"]) .financial-donut-total {
+  font-size: 11px;
+  font-weight: 800;
+  fill: var(--ink);
+}
+
+:where([data-screen="home"]) .financial-chart-legend {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+:where([data-screen="home"]) .financial-chart-legend li {
+  display: grid;
+  grid-template-columns: 10px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 0;
+  border-top: 1px solid #eee5e2;
+  color: #6f514c;
+  font-size: 11px;
+}
+
+:where([data-screen="home"]) .financial-chart-legend strong {
+  color: var(--ink);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+:where([data-screen="home"]) .financial-chart-color {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+:where([data-screen="home"]) .financial-chart { min-width: 0; }
+
+:where([data-screen="home"]) .pending-empty {padding:14px;margin:0;color:#806d67;font-size:12px}
+:where([data-screen="home"]) .monthly-goal {
+  padding: 14px;
+  background: #fff;
+  margin-bottom: 12px;
+}
+:where([data-screen="home"]) .attention-grid > .monthly-goal { grid-column: 1 / -1; margin: 0; }
+:where([data-screen="home"]) .monthly-goal header { display: flex; align-items: center; gap: 4px; color: #a64b00; }
+:where([data-screen="home"]) .monthly-goal header svg { width: 22px; height: 24px; color: #f56800; }
+:where([data-screen="home"]) .monthly-goal h2 { font-size: 16px; margin: 0; line-height: 1.15; }
+:where([data-screen="home"]) .monthly-goal header small { display: block; color: #171717; font-size: 11px; text-transform: capitalize; }
+:where([data-screen="home"]) .monthly-goal-body { display: flex; align-items: center; gap: 20px; max-width: 440px; }
+:where([data-screen="home"]) .monthly-goal-body > svg { width: 140px; flex: 0 0 140px; }
+:where([data-screen="home"]) .monthly-goal-body text { fill: white; font-size: 8px; font-weight: 700; text-anchor: middle; dominant-baseline: middle; }
+:where([data-screen="home"]) .monthly-goal-values { flex: 1; min-width: 0; display: grid; gap: 9px; color: #171717; font-size: 12px; }
+:where([data-screen="home"]) .monthly-goal-values b { font-weight: 500; }
+:where([data-screen="home"]) .monthly-goal-bar { height: 7px; background: #d8d8d8; border-radius: 5px; overflow: hidden; margin-top: 3px; }
+:where([data-screen="home"]) .monthly-goal-bar i { display: block; height: 100%; background: #ec7000; border-radius: inherit; }
+:where([data-screen="home"]) .monthly-goal-remaining { margin-top: 9px; }
+:where([data-screen="home"]) .monthly-goal-remaining strong { display: block; font-size: 20px; }
+@media (max-width: 420px) {
+  :where([data-screen="home"]) .monthly-goal-body { gap: 10px; }
+  :where([data-screen="home"]) .monthly-goal-body > svg { width: 115px; flex-basis: 115px; }
+}
