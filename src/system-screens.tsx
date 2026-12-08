@@ -1,16 +1,14 @@
-﻿import { useState } from 'react';
 import type { Profile, Role } from './app-types';
 import type { ProjectRecord } from './project-model';
 import Head from './components/Head';
-import ProfileAvatar from './components/ProfileAvatar';
+import ChangeNameForm from './components/ChangeNameForm';
+import ChangePasswordForm from './components/ChangePasswordForm';
 
 export function SettingsScreen({ profile, role, save, logout }: { profile: Profile; role: Role; save: (profile: Profile) => void; logout: () => void }) {
- const [name, setName] = useState(profile.name);
- return <><Head eyebrow="Minha conta" title="Configurações"/><form className="panel settings-form" onSubmit={e => { e.preventDefault(); if (name.trim()) save({ ...profile, name: name.trim() }); }}>
- <ProfileAvatar profile={profile}/><label>Nome completo<input required maxLength={100} value={name} onChange={e => setName(e.target.value)}/></label>
+ return <><Head eyebrow="Minha conta" title="Configurações"/>
  <p>Perfil atual: <strong>{role === 'ADMINISTRADOR' ? 'Administrador' : 'Vendedor'}</strong></p>
- <p className="screen-note">O nome exibido pode ser ajustado nesta sessão. As obras são carregadas da sua conta.</p>
- <button className="primary" type="submit">Atualizar nome nesta sessão</button></form>
+ <ChangeNameForm profile={profile} onSaved={save} />
+ <ChangePasswordForm className="panel settings-form" />
  <section className="panel settings-form"><h2>Acesso</h2><button type="button" className="text-button" onClick={logout}>Sair da plataforma</button></section></>;
 }
 export function NotificationsScreen({ projects, open }: { projects: ProjectRecord[]; open: (id: string) => void }) {

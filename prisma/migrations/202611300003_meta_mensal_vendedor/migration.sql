@@ -1,0 +1,1 @@
+ALTER TABLE `Usuario` ADD COLUMN `metaMensal` DECIMAL(14, 2) NULL;

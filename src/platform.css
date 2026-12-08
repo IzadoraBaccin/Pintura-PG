@@ -1,0 +1,26 @@
+.platform-shell { min-height:100dvh; background:#f8f1ef; color:#39201e; }
+.platform-header, .platform-shell nav { display:flex; flex-wrap:wrap; gap:8px; padding:12px max(16px,calc((100% - 1060px)/2)); }
+.platform-header { background:#741012; color:white; align-items:center; justify-content:space-between; }
+.platform-shell nav { background:white; border-bottom:1px solid #ead7d1; }
+.platform-shell main { max-width:1060px; margin:auto; padding:20px 16px; }
+.platform-shell button { padding:8px 12px; border:1px solid #e4cfc8; border-radius:7px; background:white; color:#39201e; cursor:pointer; }
+.platform-shell button[aria-current], .platform-shell .platform-primary { background:#741012; color:white; border-color:#741012; }
+.platform-shell button:disabled { opacity:.55; cursor:wait; }
+.platform-panel, .platform-shell .metric { background:white; padding:14px; border:1px solid #ead7d1; border-radius:9px; margin:0 0 12px; overflow-wrap:anywhere; }
+.platform-shell .metric-grid, .platform-form fieldset, .platform-filters { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr)); gap:10px; }
+.platform-shell .metric { display:grid; gap:4px; }
+.platform-form fieldset { border:0; padding:10px 0; margin:0; align-items:end; }
+.platform-form label, .platform-filters label { display:grid; gap:4px; }
+.platform-form label.platform-check { display:flex; align-items:center; gap:6px; }
+.platform-form input:not([type="checkbox"]), .platform-form select, .platform-form textarea, .platform-filters select {
+ width:100%; border:1px solid #e4cfc8; border-radius:6px; padding:8px; font:inherit;
+}
+.platform-shell summary { cursor:pointer; font-weight:700; }
+.platform-filters, .platform-actions { margin-bottom:12px; }
+.platform-actions, .platform-photos { display:flex; flex-wrap:wrap; gap:8px; }
+.platform-shell .dre div { display:flex; justify-content:space-between; gap:8px; padding:6px 0; }
+.platform-shell .dre dd { margin:0; }
+.platform-work { margin-top:14px; border-top:1px solid #ead7d1; }
+.platform-photos img { max-width:min(100%,220px); border-radius:6px; object-fit:contain; }
+.company-brand-logo { display:block; width:100%; height:100%; object-fit:contain; border-radius:inherit; }
+.app-shell .brand > span { border:2px solid var(--company-secondary,transparent); }

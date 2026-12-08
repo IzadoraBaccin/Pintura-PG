@@ -334,9 +334,9 @@ main {
 }
 .bottom-nav {
   height:58px;
-  display:flex;
-  align-items:center;
-  justify-content:space-around;
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  place-items:center;
   position:fixed;
   bottom:0;
   width:min(100vw,430px);
@@ -357,6 +357,7 @@ main {
   width:20px
 }
 .bottom-nav .quick-add {
+  grid-column:3;
   width:43px;
   height:43px;
   background:var(--brand);
@@ -366,6 +367,9 @@ main {
   outline:2px solid var(--brand);
   transform:translateY(-14px);
   box-shadow:0 2px 4px #0004
+}
+.bottom-nav button:last-child {
+  grid-column:5
 }
 .toast {
   right:max(18px,calc((100vw - 430px)/2 + 18px));
@@ -422,6 +426,14 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline:3px so
 .settings-form label { display:grid; gap:8px; }
 .settings-form input { width:100%; padding:12px; border:1px solid var(--line); border-radius:8px; }
 .settings-form p { margin:0; font-size:13px; line-height:1.6; }
+.settings-form .change-password-fields { display:grid; gap:12px; margin:0; padding:0; border:0; }
+.credential-field { position:relative; display:block; }
+.settings-form .credential-field input, .platform-form .credential-field input { padding-inline-end:42px; }
+.credential-field .credential-toggle {
+ position:absolute; inset-inline-end:3px; inset-block:3px; display:grid; place-items:center;
+ width:36px; padding:0; border:0; background:transparent; color:inherit; cursor:pointer;
+}
+.credential-toggle svg { width:18px; height:18px; }
 .screen-note { color:#76635e; }
 .notification-list { padding:18px; }
 .notification-list h2, .settings-form h2 { font-size:17px; margin:0 0 10px; }
@@ -429,3 +441,50 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline:3px so
 .notification-list small { display:block; font-size:11px; margin-top:6px; }
 .notification-list strong { font-size:12px; white-space:nowrap; }
 @media(min-width:431px) { .bottom-nav { position:fixed; } }
+
+.metric > .metric-icon {
+  box-sizing: border-box;
+  width: 30px;
+  height: 30px;
+  padding: 6px;
+  margin-bottom: 3px;
+  border-radius: 8px;
+  background: #fff0e5;
+  color: #973a13;
+  stroke-width: 1.8;
+}
+
+.metric-grid.financial-overview {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 155px), 1fr));
+  gap: 12px;
+}
+
+.financial-overview > .metric {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 30px;
+  align-items: center;
+}
+
+.financial-overview > .metric > .metric-icon {
+  grid-area: 1 / 2;
+}
+
+.financial-overview > .metric > :is(span, strong) {
+  font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+.financial-overview > .metric > span {
+  grid-area: 1 / 1;
+  padding-inline-end: 4px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.financial-overview > .metric > strong {
+  grid-column: 1 / -1;
+  font-size: 19px;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}

@@ -1,5 +1,11 @@
 import type { Role } from '../app-types';
-export interface SessionUser { id: string; name: string; email: string; role: Role; photo: string }
+export interface CompanyBrand {
+ nomeExibicao: string;
+ logo: string | null;
+ corPrincipal: string | null;
+ corSecundaria: string | null;
+}
+export interface SessionUser { id: string; name: string; email: string; role: Role; photo: string; company: CompanyBrand | null }
 export interface Seller { id: string; name: string }
 export async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
  let response: Response;
@@ -12,7 +18,8 @@ export async function request<T>(path: string, options: RequestInit = {}): Promi
  return response.status === 204 ? undefined as T : response.json() as Promise<T>;
 }
 export const currentUser = () => request<SessionUser>('/auth/me');
-export const login = (email: string, password: string, role: Role) => request<SessionUser>('/auth/login', { method: 'POST', body: JSON.stringify({email,password,role}) });
-export const register = (name: string, email: string, password: string) => request<SessionUser>('/auth/register', { method: 'POST', body: JSON.stringify({name,email,password}) });
+export const login = (name: string, password: string, role: Role) => request<SessionUser>('/auth/login', { method: 'POST', body: JSON.stringify({name,password,role}) });
+export const changePassword = (currentPassword: string, password: string) =>
+ request<SessionUser>('/auth/change-password', { method: 'POST', body: JSON.stringify({ currentPassword, password }) });
 export const logout = () => request<void>('/auth/logout', { method: 'POST' });
 export const loadSellers = () => request<Seller[]>('/users/sellers');

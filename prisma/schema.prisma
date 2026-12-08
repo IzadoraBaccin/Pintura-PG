@@ -1,4 +1,3 @@
-// Cadastro inicial MySQL: somente usuários e obras.
 // Consulte docs/database.md para as regras de integração.
 generator client {
   provider = "prisma-client-js"
@@ -12,9 +11,16 @@ datasource db {
 enum Perfil {
   ADMINISTRADOR
   VENDEDOR
+  SUPERADMIN
 }
 
-enum FormaPagamento {
+enum SituacaoObra {
+  A_INICIAR
+  EM_ANDAMENTO
+  CONCLUIDA
+}
+
+  enum FormaPagamento {
   PIX
   TRANSFERENCIA
   BOLETO
@@ -33,16 +39,28 @@ model Usuario {
   email            String    @unique @db.VarChar(191)
   passwordHash     String    @map("senha") @db.VarChar(255)
   photoUrl         String?   @db.Text
+  metaMensal       Decimal?  @db.Decimal(14, 2)
   perfil           Perfil    @default(VENDEDOR)
   createdDate      DateTime  @default(now())
   updatedDate      DateTime  @updatedAt
   deleteUserDate   DateTime?
+  empresaId        String?
+  empresa          Empresa?  @relation(fields: [empresaId], references: [id], onDelete: Restrict)
+  sessionVersion   Int       @default(0)
+  /// Coluna legada preservada para compatibilidade com o esquema existente.
+  temporaryUntil   DateTime?
+  auditorias       Auditoria[]
   obrasCriadas     Obra[]    @relation("AutorObra")
   obrasResponsavel Obra[]    @relation("VendedorObra")
+    acessosObra      AcessoObra[]
+
+  @@index([empresaId, perfil, deleteUserDate])
 }
 
 model Obra {
   id                 String         @id @default(cuid())
+  empresaId          String?
+  empresa            Empresa?       @relation(fields: [empresaId], references: [id], onDelete: Restrict)
   usuarioId          String
   usuario            Usuario        @relation("AutorObra", fields: [usuarioId], references: [id], onDelete: Restrict)
   nomeCliente        String         @db.VarChar(191)
@@ -55,6 +73,7 @@ model Obra {
   bairro             String?        @db.VarChar(150)
   dataInicio         DateTime?      @db.Date
   previsaoTermino    DateTime?      @db.Date
+    situacao           SituacaoObra?
   custoMaterial      Decimal        @default(0) @db.Decimal(14, 2)
   valorObra          Decimal?       @db.Decimal(14, 2)
   lucroLiquido       Decimal?       @db.Decimal(14, 2)
@@ -72,7 +91,55 @@ model Obra {
   createdDate        DateTime       @default(now())
   updatedDate        DateTime       @updatedAt
   deleteObraDate     DateTime?
+    acessos            AcessoObra[]
 
+  @@index([empresaId, deleteObraDate, vendedorId])
   @@index([usuarioId])
   @@index([vendedorId])
+}
+
+
+model AcessoObra {
+  usuarioId String
+  obraId    String
+  acessadaEm DateTime @default(now())
+  usuario   Usuario @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+  obra      Obra    @relation(fields: [obraId], references: [id], onDelete: Cascade)
+
+  @@id([usuarioId, obraId])
+  @@index([usuarioId, acessadaEm])
+  @@index([obraId])
+}
+
+  model Empresa {
+  id                  String      @id @default(cuid())
+  nome                String      @db.VarChar(191)
+  nomeExibicao        String      @db.VarChar(191)
+  identificacao       String?     @db.VarChar(191)
+  ativa               Boolean     @default(true)
+  limiteAdmin         Int         @default(2)
+  logo                String?     @db.MediumText
+  corPrincipal        String?     @db.Char(7)
+  corSecundaria       String?     @db.Char(7)
+  createdDate         DateTime    @default(now())
+  updatedDate         DateTime    @updatedAt
+  usuarios            Usuario[]
+  obras               Obra[]
+  auditorias          Auditoria[]
+}
+
+model Auditoria {
+  id          String   @id @default(cuid())
+  atorId      String
+  ator        Usuario  @relation(fields: [atorId], references: [id], onDelete: Restrict)
+  empresaId   String?
+  empresa     Empresa? @relation(fields: [empresaId], references: [id], onDelete: Restrict)
+  acao        String   @db.VarChar(80)
+  recursoId   String   @db.VarChar(191)
+  detalhes    Json
+  createdDate DateTime @default(now())
+
+  @@index([empresaId, createdDate])
+  @@index([recursoId, createdDate])
+  @@index([createdDate])
 }

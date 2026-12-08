@@ -1,9 +1,10 @@
-import money from '../utils/money';
-import type { FinancialIndicator } from '../data/financial-indicators';
+import { formatFinancialAmount } from '../utils/money';
 
-export default function FinancialChart({ indicators }: { indicators: FinancialIndicator[] }) {
-    const total = indicators.reduce((sum, item) => sum + item.value, 0);
-    const fractionOf = (value: number) => total > 0 ? value / total : 0;
+type ExpenseIndicator = { label: string; value: string | null; color: string };
+
+export default function FinancialChart({ expenses, indicators }: { expenses: string; indicators: ExpenseIndicator[] }) {
+    const total = Number(expenses);
+    const fractionOf = (value: string | null) => total > 0 ? Number(value) / total : 0;
     const radius = 70;
     const circumference = 2 * Math.PI * radius;
     let accumulated = 0;
@@ -11,14 +12,14 @@ export default function FinancialChart({ indicators }: { indicators: FinancialIn
     return (
         <section className="panel financial-chart" aria-labelledby="financial-chart-title">
             <span className="section-label">RESUMO FINANCEIRO</span>
-            <h2 id="financial-chart-title">Resumo dos indicadores</h2>
-            <p className="financial-chart-description">A receber, vencido, recebido e custos. Percentuais sobre a soma dos quatro indicadores.</p>
+            <h2 id="financial-chart-title">Composição das despesas</h2>
+            <p className="financial-chart-description">Participação de cada custo nas despesas apuradas.</p>
             <svg className="financial-donut" viewBox="0 0 220 220" role="img" aria-labelledby="financial-donut-title financial-donut-description">
-                <title id="financial-donut-title">Resumo financeiro do período</title>
+                <title id="financial-donut-title">Composição das despesas das obras</title>
                 <desc id="financial-donut-description">
-                    {indicators.map(item => `${item.label}: ${money.format(item.value)}, ${(fractionOf(item.value) * 100).toFixed(1).replace('.', ',')}%.`).join(' ')}
+                    {indicators.map(item => `${item.label}: ${formatFinancialAmount(item.value)}${item.value === null ? '' : `, ${(fractionOf(item.value) * 100).toFixed(1).replace('.', ',')}%`}.`).join(' ')}
                 </desc>
-                {indicators.filter(item => item.value > 0).map(item => {
+                {indicators.filter(item => Number(item.value) > 0).map(item => {
                     const fraction = fractionOf(item.value);
                     const start = accumulated;
                     accumulated += fraction;
@@ -34,15 +35,15 @@ export default function FinancialChart({ indicators }: { indicators: FinancialIn
                         </g>
                     );
                 })}
-                <text x="110" y="104" className="financial-donut-caption">Soma dos indicadores</text>
-                <text x="110" y="122" className="financial-donut-total">{money.format(total)}</text>
+                <text x="110" y="104" className="financial-donut-caption">Despesas apuradas</text>
+                <text x="110" y="122" className="financial-donut-total">{formatFinancialAmount(expenses)}</text>
             </svg>
             <ul className="financial-chart-legend">
                 {indicators.map(item => (
                     <li key={item.label}>
                         <span className="financial-chart-color" style={{ backgroundColor: item.color }} aria-hidden="true" />
                         <span>{item.label}</span>
-                        <strong>{money.format(item.value)}</strong>
+                        <strong>{formatFinancialAmount(item.value)}</strong>
                     </li>
                 ))}
             </ul>

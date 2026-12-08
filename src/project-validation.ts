@@ -22,7 +22,7 @@ export function validateProjectStep(project: Omit<ProjectRecord, 'id'>, step: nu
   }
  }
  if (step === 3) {
-  if (!validCost(project.value) || project.value <= 0) return 'Informe o valor total da obra, maior que zero e com até duas casas decimais.';
+  if (project.valueInformed !== false && project.value !== null && (!validCost(project.value) || project.value <= 0)) return 'Informe um valor total maior que zero e com até duas casas decimais ou deixe o campo em branco.';
   if (![project.material, project.labor].every(validCost)) return 'Custos devem ser positivos ou zero, com até duas casas decimais e no máximo R$ 999.999.999.999,99.';
   if (!Number.isInteger(project.installments) || project.installments < 1 || project.installments > 2147483647) return 'Informe uma quantidade inteira de parcelas entre 1 e 2.147.483.647.';
   if (!validDate(project.due)) return 'Informe uma data de vencimento válida.';

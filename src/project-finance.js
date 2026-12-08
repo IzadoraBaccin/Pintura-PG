@@ -3,7 +3,9 @@ const cents = value => {
  const [whole, fraction = ''] = String(value ?? 0).split('.');
  return BigInt(whole) * 100n + BigInt(fraction.padEnd(2, '0'));
 };
-export function calculateProjectFinance(project) {
+export const CONTOUR_RATE = 4;
+
+export function calculateProjectFinanceCents(project) {
  const material = cents(project.material), labor = cents(project.labor);
  const additional = (project.additionalCosts ?? []).reduce((sum, cost) => sum + cents(cost.value), 0n);
  const costs = material + labor + additional;
@@ -13,18 +15,27 @@ export function calculateProjectFinance(project) {
  const count = validCount ? BigInt(project.installments) : null;
  const installment = count === null ? null : value / count;
  const last = count === null ? null : installment + value % count;
- const margin = value - costs;
- const contourFee = value > 0n ? (value * 15n + 500n) / 1000n : 0n;
+ const contourFee = informed ? (value * BigInt(CONTOUR_RATE) + 50n) / 100n : null;
+ const expenses = contourFee === null ? null : costs + contourFee;
  return {
   valueInformed: informed,
-  totalValue: informed ? Number(value) / 100 : null,
-  totalCosts: Number(costs) / 100,
-  otherCosts: Number(additional) / 100,
-  grossProfit: informed ? Number(margin - contourFee) / 100 : null,
-  contourFee: informed ? Number(contourFee) / 100 : null,
-  installmentValue: informed && installment !== null ? Number(installment) / 100 : null,
-  lastInstallmentValue: informed && last !== null ? Number(last) / 100 : null,
+  totalValue: informed ? value : null,
+  material: material,
+  labor: labor,
+  totalCosts: costs,
+  totalExpenses: expenses,
+  otherCosts: additional,
+  grossProfit: expenses === null ? null : value - expenses,
+  contourFee: contourFee,
+  installmentValue: informed && installment !== null ? installment : null,
+  lastInstallmentValue: informed && last !== null ? last : null,
  };
+}
+
+export function calculateProjectFinance(project) {
+ return Object.fromEntries(Object.entries(calculateProjectFinanceCents(project)).map(([key, value]) =>
+  [key, typeof value === 'bigint' ? Number(value) / 100 : value],
+ ));
 }
 
 export function calculateProjectCommission(grossProfit, commission) {

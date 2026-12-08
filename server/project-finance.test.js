@@ -3,31 +3,56 @@ import assert from 'node:assert/strict';
 import { calculateProjectFinance, calculateProjectCommission } from '../src/project-finance.js';
 import { projectSchema, projectData, projectView } from './projects.js';
 
-test('Contour deducts 1.5% of total project value regardless of margin, with cent rounding', () => {
- const project = {value:10000,material:2000,labor:3000,additionalCosts:[{value:1000}],installments:1};
- const finance = calculateProjectFinance(project);
- assert.equal(finance.contourFee,150);
- assert.equal(finance.grossProfit,3850);
- assert.equal(finance.totalCosts,6000);
- assert.equal(finance.installmentValue,10000);
- assert.equal(calculateProjectFinance({...project,value:100.33}).contourFee,1.50);
- assert.equal(calculateProjectFinance({...project,value:101}).contourFee,1.52);
- for (const value of [6000,5000]) {
-  const result = calculateProjectFinance({...project,value});
-  assert.equal(result.contourFee,value * 0.015);
-  assert.equal(result.grossProfit,value-6000-result.contourFee);
+test('Contour de 4% compõe as despesas e o lucro no exemplo oficial', () => {
+ const finance = calculateProjectFinance({
+  value: 20000, material: 4000, labor: 6000,
+  additionalCosts: [{value: 200}, {value: 300}], other: 500, installments: 1,
+ });
+ assert.equal(finance.totalValue, 20000);
+ assert.equal(finance.material, 4000);
+ assert.equal(finance.labor, 6000);
+ assert.equal(finance.otherCosts, 500);
+ assert.equal(finance.totalCosts, 10500);
+ assert.equal(finance.contourFee, 800);
+ assert.equal(finance.totalExpenses, 11300);
+ assert.equal(finance.grossProfit, 8700);
+});
+
+test('Contour arredonda por obra e preserva prejuízo e ausência de bruto', () => {
+ const project = {value: 5000, material: 3000, labor: 2500, additionalCosts: [{value: 500}], installments: 1};
+ const loss = calculateProjectFinance(project);
+ assert.equal(loss.contourFee, 200);
+ assert.equal(loss.totalExpenses, 6200);
+ assert.equal(loss.grossProfit, -1200);
+ for (const input of [{value: null}, {valueInformed: false}]) {
+  const missing = calculateProjectFinance({...project, ...input});
+  assert.equal(missing.valueInformed, false);
+  assert.equal(missing.totalValue, null);
+  assert.equal(missing.totalCosts, 6000);
+  assert.equal(missing.contourFee, null);
+  assert.equal(missing.totalExpenses, null);
+  assert.equal(missing.grossProfit, null);
+  assert.equal(missing.installmentValue, null);
  }
- assert.equal(calculateProjectFinance({...project,value:0}).contourFee,0);
- const missing = calculateProjectFinance({...project,valueInformed:false});
- assert.equal(missing.contourFee,null);
- assert.equal(missing.grossProfit,null);
+ const zero = calculateProjectFinance({...project, value: 0});
+ assert.equal(zero.valueInformed, true);
+ assert.equal(zero.contourFee, 0);
+ assert.equal(zero.totalExpenses, 6000);
+ assert.equal(zero.grossProfit, -6000);
+
+ const noCosts = {material: 0, labor: 0, installments: 1};
+ assert.equal(calculateProjectFinance({...noCosts, value: '100.12'}).contourFee, 4);
+ assert.equal(calculateProjectFinance({...noCosts, value: '100.13'}).contourFee, 4.01);
+ const noExpenses = calculateProjectFinance({...noCosts, value: '0.12'});
+ assert.equal(noExpenses.totalExpenses, 0);
+ assert.equal(noExpenses.grossProfit, 0.12);
 });
 
 test('parcelamento preserva o total e concentra sobra de centavos na última parcela', () => {
  const p = {value:'100.00',material:'0.10',labor:'0.20',installments:3,additionalCosts:[{value:'0.10'},{value:'0.20'}]};
  const result = calculateProjectFinance(p);
  assert.equal(result.totalCosts, .6);
- assert.equal(result.grossProfit, 97.9);
+ assert.equal(result.grossProfit, 95.4);
  assert.equal(result.installmentValue, 33.33);
  assert.equal(result.lastInstallmentValue, 33.34);
  assert.equal(calculateProjectFinance({...p,installments:1}).lastInstallmentValue,100);
@@ -51,10 +76,8 @@ test('valores e dados de contato são validados antes da gravação', () => {
  const parsed=projectSchema.parse(input);
  const data=projectData(parsed);
  assert.equal(data.valorObra,'100.01');
- assert.equal(data.lucroLiquido,'55.75');
- assert.equal(projectData(projectSchema.parse({...input,netProfit:'-12.34'})).lucroLiquido,'-12.34');
- assert.equal(projectData(projectSchema.parse({...input,netProfit:0})).lucroLiquido,'0');
- for (const netProfit of ['1.001','1000000000000',Infinity]) assert.equal(projectSchema.safeParse({...input,netProfit}).success,false);
+ assert.equal(Object.hasOwn(data, 'lucroLiquido'), false);
+ assert.equal(Object.hasOwn(parsed, 'netProfit'), false);
  assert.equal(data.nomeObra,'Obra A');
  assert.equal(data.cep,'12345678');
  for(const change of [{value:-1},{value:'10.001'},{value:'1000000000000'},{phone:'abc11999999999'},{cep:'abc12345678'}]) assert.equal(projectSchema.safeParse({...input,...change}).success,false);
@@ -62,14 +85,14 @@ test('valores e dados de contato são validados antes da gravação', () => {
  assert.equal(view.other,1.5);
  assert.equal(view.value,100.01);
  assert.equal(view.valueInformed,true);
- assert.equal(view.netProfit,55.75);
+ assert.equal(view.netProfit,64.51);
  assert.equal(projectView({...data,id:'legacy',valorObra:null,lucroLiquido:null,outrosCustos:[],vendedor:null,updatedDate:new Date()}).netProfit,null);
 });
 
-test('commission follows the selected percentage of gross profit', () => {
+test('commission follows the selected percentage of calculated project profit', () => {
  const finance = calculateProjectFinance({value:10000,material:2000,labor:3000,additionalCosts:[{value:1000}],installments:1});
- assert.equal(calculateProjectCommission(finance.grossProfit, 'captada'), 1347.5);
- assert.equal(calculateProjectCommission(finance.grossProfit, 'repassada'), 385);
+ assert.equal(calculateProjectCommission(finance.grossProfit, 'captada'), 1260);
+ assert.equal(calculateProjectCommission(finance.grossProfit, 'repassada'), 360);
  assert.equal(calculateProjectCommission(100.01, 'captada'), 35);
  assert.equal(calculateProjectCommission(100.05, 'repassada'), 10.01);
  assert.equal(calculateProjectCommission(0, 'captada'), 0);

@@ -1,42 +1,31 @@
 import FinancialChart from './components/FinancialChart';
-import { financialIndicators } from './data/financial-indicators';
+import { FinancialBreakdown, FinancialOverview, FinancialStatus } from './components/FinancialOverview';
 import Head from './components/Head';
-import Metric from './components/Metric';
-import money from './utils/money';
+import { useFinancial } from './services/financial';
 
-const incomeBreakdown = [
-    { label: 'Materiais e mão de obra', value: 0, color: '#ff9800' },
-    { label: 'Despesas e comissões', value: 0, color: '#c026d3' },
-    { label: 'Resultado operacional', value: 0, color: '#16b52a' },
-];
-const totalRevenue = incomeBreakdown.reduce((total, item) => total + item.value, 0);
-
-export default function Finance() {
-    return <><Head eyebrow="Financeiro" title="Visão financeira" action={<button className="period">Este mês ▾</button>}/>
-    <div className="metric-grid">
-        {financialIndicators.map(item => (
-            <Metric key={item.label} label={item.label} value={money.format(item.value)}
-                trend={item.label === 'Recebido' ? `${((totalRevenue > 0 ? item.value / totalRevenue * 100 : 0)).toFixed(1).replace('.', ',')}% do faturado` : item.trend}
-                tone={item.tone}/>
-        ))}
-    </div>
-    <FinancialChart indicators={financialIndicators} />
-    <section className="dashboard-grid">
-        <article className="panel">
-        <span className="section-label">CONTAS A RECEBER</span>
-        <h2>Próximos vencimentos</h2>
-        <p>Nenhum recebimento registrado.</p></article><article className="panel">
-        <span className="section-label">DRE SIMPLIFICADA</span>
-        <h2>Resultado da PG Pinturas</h2>
-        <dl className="dre">
-        <div><dt>Receita líquida</dt><dd>{money.format(totalRevenue)}</dd></div>
-        {incomeBreakdown.map((item, index) => (
-            <div key={item.label} className={index === incomeBreakdown.length - 1 ? 'total' : undefined}>
-                <dt>{index < incomeBreakdown.length - 1 ? '(-) ' : ''}{item.label}</dt>
-                <dd>{money.format(item.value)}</dd>
-            </div>
-        ))}
-        </dl>
-        </article>
-    </section></>;
+export default function Finance({ preview }: { preview: boolean }) {
+ const result = useFinancial('summary', preview);
+ return <>
+  <Head eyebrow="Financeiro" title="Visão financeira" />
+  {result.status === 'ready' ? <>
+   <FinancialOverview totals={result.data} />
+   <section className="dashboard-grid" aria-label="Detalhamento financeiro">
+    <article className="panel">
+     <h2>Despesas das obras</h2>
+     <FinancialBreakdown totals={result.data} />
+     <p>Obras sem vendedor: {result.data.unassignedCount}</p>
+    </article>
+    <article className="panel">
+     <h2>Recebimentos</h2>
+     <p>Recebido, vencido e a receber ainda não são apurados.</p>
+    </article>
+   </section>
+   {result.data.projectCount > 0 && <FinancialChart expenses={result.data.expenses} indicators={[
+    { label: 'Materiais', value: result.data.material, color: '#ff9800' },
+    { label: 'Mão de obra', value: result.data.labor, color: '#c026d3' },
+    { label: 'Custos adicionais', value: result.data.additionalCosts, color: '#16b52a' },
+    { label: 'Taxa Contour', value: result.data.contourFee, color: '#5273bb' },
+   ]} />}
+  </> : <FinancialStatus status={result.status} message={result.status === 'error' ? result.message : undefined} />}
+ </>;
 }
